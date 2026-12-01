@@ -22,6 +22,7 @@
   .feature:last-child{border-bottom:none}
   .feature .ic{width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
   .feature .ic.teal{background:linear-gradient(135deg,#0d6e7e,#12897e)}
+  .feature .ic.orange{background:linear-gradient(135deg,#d97706,#f59e0b)}
   .feature b{display:block;color:var(--ink);font-size:14px}
   .feature small{color:var(--ink-muted);font-size:12.5px}
   .price-card{text-align:center;position:sticky;top:90px}
@@ -51,20 +52,21 @@
   <p style="margin:0 0 18px"><a href="../index.html" style="color:var(--primary);font-weight:700">← 返回首页</a></p>
 
   <div class="prod-hero">
-    <h1>雅思 <span>冲刺资料包</span></h1>
-    <p class="sub">写作 + 口语双料突破｜原创精编 PDF · 学完就能用 · 29 页实战干货</p>
+    <h1>雅思 <span>冲刺资料三件套</span></h1>
+    <p class="sub">写作 + 口语 + 词汇全面提升｜原创精编 PDF · 学完就能用 · 40 页实战干货</p>
     <div class="tags">
-      <span>写作 50 组句型</span><span>口语 45 张话题卡</span><span>5 大话题词库</span><span>真题逐句拆解</span><span>可打印练习页</span>
+      <span>写作 50 组句型</span><span>口语 45 张话题卡</span><span>同义替换 50 组</span><span>真题逐句拆解</span><span>可打印速查卡</span>
     </div>
   </div>
 
   <div class="prod-grid">
     <div>
       <div class="panel">
-        <h2>📦 两份资料包含什么</h2>
+        <h2>📦 三份资料包含什么</h2>
         <div class="prod-tab">
           <button class="active" type="button" data-tab="w">📗 写作 7 分突破包</button>
           <button type="button" data-tab="s">📘 口语 Part2 话题库</button>
+          <button type="button" data-tab="v">📙 同义替换速记表</button>
         </div>
         <div id="tab-w">
           <div class="feature"><div class="ic">01</div><div><b>官方评分标准 7 分速查</b><small>逐项拆解 6→7 分的差距，知道分丢在哪</small></div></div>
@@ -79,6 +81,13 @@
           <div class="feature"><div class="ic teal">03</div><div><b>2 分钟黄金答题结构</b><small>STAR / G.F.F.O / O.S.O 三类框架</small></div></div>
           <div class="feature"><div class="ic teal">04</div><div><b>高分连接词 + 地道表达</b><small>告别 good/very，让口语自然又连贯</small></div></div>
           <div class="feature"><div class="ic teal">05</div><div><b>范例拆解 + 7 天训练计划</b><small>逐句拆解 + 录音自评表，练出考场手感</small></div></div>
+        </div>
+        <div id="tab-v" style="display:none">
+          <div class="feature"><div class="ic orange">01</div><div><b>四大替换类型</b><small>直接同义/词性转换/短语句式/抽象具体化，看懂出题逻辑</small></div></div>
+          <div class="feature"><div class="ic orange">02</div><div><b>50 组高频替换速记</b><small>观点/重要/数量/因果/动作/程度六大类，按语义群记</small></div></div>
+          <div class="feature"><div class="ic orange">03</div><div><b>听力四大场景替换</b><small>教育/住宿/旅游/通用，场景词一听就反应过来</small></div></div>
+          <div class="feature"><div class="ic orange">04</div><div><b>阅读题干 ↔ 原文对照</b><small>12 组高频对照 + 判断题技巧，定位不再找错</small></div></div>
+          <div class="feature"><div class="ic orange">05</div><div><b>写作口语替换 + 速查卡</b><small>高分表达升级 + 可打印速查卡 + 自测题</small></div></div>
         </div>
       </div>
       <div class="panel" style="margin-top:20px">
@@ -98,14 +107,14 @@
         <div class="now"><small>¥</small>19</div>
         <p style="color:var(--ink-soft);font-size:13px;margin:4px 0 0">单份推广价 · 一次购买长期可用</p>
         <div class="combo">
-          <span class="flag">🔥 两份合购更划算</span>
-          <div class="cprice"><small>¥</small>29 <span style="font-size:13px;color:#8a5a6a;text-decoration:line-through;font-weight:400">¥38</span></div>
-          <div class="cdesc">写作包 + 口语包一起领 · 省 ¥9 · 写作口语同步提分</div>
+          <span class="flag">🔥 三件套合购最划算</span>
+          <div class="cprice"><small>¥</small>39 <span style="font-size:13px;color:#8a5a6a;text-decoration:line-through;font-weight:400">¥57</span></div>
+          <div class="cdesc">写作 + 口语 + 同义替换全都要 · 省 ¥18 · 三科同步提分</div>
         </div>
         <div class="qr-box">
           <img src="../wechat-qr.png" alt="微信二维码" />
         </div>
-        <p class="qr-tip">扫码加微信 · 发送「写作包」或「合购」领取</p>
+        <p class="qr-tip">扫码加微信 · 发送「三件套」或单份名称领取</p>
         <a class="buy-btn" href="javascript:void(0)" onclick="document.querySelector('.qr-box').scrollIntoView({behavior:'smooth',block:'center'})">扫码领取 →</a>
         <p style="color:var(--ink-muted);font-size:12px;margin-top:14px">付款后即刻发送 PDF 文件，支持答疑</p>
       </div>
@@ -117,8 +126,9 @@
     b.addEventListener('click',function(){
       document.querySelectorAll('.prod-tab button').forEach(function(x){x.classList.remove('active')});
       b.classList.add('active');
-      document.getElementById('tab-w').style.display = b.dataset.tab==='w' ? '' : 'none';
-      document.getElementById('tab-s').style.display = b.dataset.tab==='s' ? '' : 'none';
+      ['w','s','v'].forEach(function(k){
+        document.getElementById('tab-'+k).style.display = b.dataset.tab===k ? '' : 'none';
+      });
     });
   });
 </script>
