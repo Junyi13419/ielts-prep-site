@@ -23,6 +23,7 @@
   .feature .ic{width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
   .feature .ic.teal{background:linear-gradient(135deg,#0d6e7e,#12897e)}
   .feature .ic.orange{background:linear-gradient(135deg,#d97706,#f59e0b)}
+  .feature .ic.red{background:linear-gradient(135deg,#be123c,#e11d48)}
   .feature b{display:block;color:var(--ink);font-size:14px}
   .feature small{color:var(--ink-muted);font-size:12.5px}
   .price-card{text-align:center;position:sticky;top:90px}
@@ -44,7 +45,15 @@
   .prod-tab{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
   .prod-tab button{flex:1;min-width:120px;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--bg-soft);color:var(--ink-soft);font-size:13.5px;font-weight:700;cursor:pointer}
   .prod-tab button.active{border-color:var(--primary);background:var(--primary);color:#fff}
-  @media(max-width:760px){.prod-grid{grid-template-columns:1fr}.prod-hero{padding:32px 22px}.prod-hero h1{font-size:26px}.price-card{position:static}}
+  .cases{margin-top:20px}
+  .cases .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+  .case{background:var(--bg-soft);border:1px dashed var(--line);border-radius:14px;padding:16px;position:relative}
+  .case .stars{color:#f59e0b;font-size:13px;letter-spacing:2px}
+  .case p{font-size:13.5px;color:var(--ink-soft);margin:6px 0}
+  .case .who{font-size:12px;color:var(--ink-muted)}
+  .case .ph{color:#c9a227;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:2px 8px;font-size:11.5px;display:inline-block;margin-bottom:6px}
+  .cases .hint{color:var(--ink-muted);font-size:12px;margin-top:10px;line-height:1.6}
+  @media(max-width:760px){.prod-grid{grid-template-columns:1fr}.prod-hero{padding:32px 22px}.prod-hero h1{font-size:26px}.price-card{position:static}.cases .case-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -52,21 +61,22 @@
   <p style="margin:0 0 18px"><a href="../index.html" style="color:var(--primary);font-weight:700">← 返回首页</a></p>
 
   <div class="prod-hero">
-    <h1>雅思 <span>冲刺资料三件套</span></h1>
-    <p class="sub">写作 + 口语 + 词汇全面提升｜原创精编 PDF · 学完就能用 · 40 页实战干货</p>
+    <h1>雅思 <span>冲刺资料四件套</span></h1>
+    <p class="sub">写作 + 口语 + 词汇全覆盖｜原创精编 PDF · 学完就能用 · 52 页实战干货</p>
     <div class="tags">
-      <span>写作 50 组句型</span><span>口语 45 张话题卡</span><span>同义替换 50 组</span><span>真题逐句拆解</span><span>可打印速查卡</span>
+      <span>写作 50 组句型</span><span>口语 45 张话题卡</span><span>同义替换 50 组</span><span>Task1 六类图表</span><span>可打印速查卡</span>
     </div>
   </div>
 
   <div class="prod-grid">
     <div>
       <div class="panel">
-        <h2>📦 三份资料包含什么</h2>
+        <h2>📦 四份资料包含什么</h2>
         <div class="prod-tab">
           <button class="active" type="button" data-tab="w">📗 写作 7 分突破包</button>
           <button type="button" data-tab="s">📘 口语 Part2 话题库</button>
           <button type="button" data-tab="v">📙 同义替换速记表</button>
+          <button type="button" data-tab="t">📕 Task1 图表作文</button>
         </div>
         <div id="tab-w">
           <div class="feature"><div class="ic">01</div><div><b>官方评分标准 7 分速查</b><small>逐项拆解 6→7 分的差距，知道分丢在哪</small></div></div>
@@ -89,6 +99,13 @@
           <div class="feature"><div class="ic orange">04</div><div><b>阅读题干 ↔ 原文对照</b><small>12 组高频对照 + 判断题技巧，定位不再找错</small></div></div>
           <div class="feature"><div class="ic orange">05</div><div><b>写作口语替换 + 速查卡</b><small>高分表达升级 + 可打印速查卡 + 自测题</small></div></div>
         </div>
+        <div id="tab-t" style="display:none">
+          <div class="feature"><div class="ic red">01</div><div><b>四段式万能结构</b><small>开头/Overview/主体两段，考场直接套用</small></div></div>
+          <div class="feature"><div class="ic red">02</div><div><b>Overview 分水岭写法</b><small>5 分到 7 分的关键，公式+避坑全讲清</small></div></div>
+          <div class="feature"><div class="ic red">03</div><div><b>六类图表全覆盖</b><small>柱状/折线/饼图/表格/流程图/地图，每类 4 句型</small></div></div>
+          <div class="feature"><div class="ic red">04</div><div><b>数据描述词汇库</b><small>升降/极值/对比，动词名词副词搭配多样</small></div></div>
+          <div class="feature"><div class="ic red">05</div><div><b>满分范文拆解 + 练习</b><small>逐段拆解 + 可打印 checklist</small></div></div>
+        </div>
       </div>
       <div class="panel" style="margin-top:20px">
         <h2>🎯 适合谁</h2>
@@ -99,6 +116,25 @@
           <div>✅ 结构混乱，<b>不知道怎么展开</b></div>
         </div>
       </div>
+
+      <div class="panel cases">
+        <h2>💬 学员反馈</h2>
+        <div class="case-grid">
+          <div class="case">
+            <span class="ph">占位 · 请替换为真实反馈</span>
+            <div class="stars">★★★★★</div>
+            <p>「这里填写学员的真实评价，例如：写作从 5.5 提到 7，句型模板特别实用。」</p>
+            <div class="who">— 学员昵称 · 考试月份</div>
+          </div>
+          <div class="case">
+            <span class="ph">占位 · 请替换为真实反馈</span>
+            <div class="stars">★★★★★</div>
+            <p>「这里填写第二条真实反馈，例如：口语故事原型太好用了，Part2 不再慌。」</p>
+            <div class="who">— 学员昵称 · 考试月份</div>
+          </div>
+        </div>
+        <p class="hint">⚠️ 以上为演示占位内容。正式对外展示前，请替换为真实学员反馈（建议附成绩单截图打码）。请勿编造好评或虚假成绩，以免误导用户、引发合规风险。</p>
+      </div>
     </div>
 
     <div>
@@ -107,9 +143,9 @@
         <div class="now"><small>¥</small>19</div>
         <p style="color:var(--ink-soft);font-size:13px;margin:4px 0 0">单份推广价 · 一次购买长期可用</p>
         <div class="combo">
-          <span class="flag">🔥 三件套合购最划算</span>
-          <div class="cprice"><small>¥</small>39 <span style="font-size:13px;color:#8a5a6a;text-decoration:line-through;font-weight:400">¥57</span></div>
-          <div class="cdesc">写作 + 口语 + 同义替换全都要 · 省 ¥18 · 三科同步提分</div>
+          <span class="flag">🔥 四件套合购最划算</span>
+          <div class="cprice"><small>¥</small>49 <span style="font-size:13px;color:#8a5a6a;text-decoration:line-through;font-weight:400">¥76</span></div>
+          <div class="cdesc">写作 + 口语 + 词汇 + Task1 全都要 · 省 ¥27 · 四科同步提分</div>
         </div>
         <div class="qr-box">
           <img src="../wechat-qr.png" alt="微信二维码" />
@@ -126,7 +162,7 @@
     b.addEventListener('click',function(){
       document.querySelectorAll('.prod-tab button').forEach(function(x){x.classList.remove('active')});
       b.classList.add('active');
-      ['w','s','v'].forEach(function(k){
+      ['w','s','v','t'].forEach(function(k){
         document.getElementById('tab-'+k).style.display = b.dataset.tab===k ? '' : 'none';
       });
     });
