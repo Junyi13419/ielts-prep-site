@@ -91,6 +91,17 @@
     .bottom-cta p { font-size: 15px; opacity: .92; margin-bottom: 22px; }
     .bottom-cta .btn { background: #fff; color: var(--primary); }
 
+    /* 运营工具箱（内部入口，低调展示） */
+    .toolbox { margin: 0 0 40px; border: 1px dashed var(--line); border-radius: 16px; padding: 20px 24px; background: rgba(138,147,167,.05); }
+    .toolbox-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink-muted); letter-spacing: .5px; }
+    .toolbox-head .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
+    .toolbox-note { font-size: 11.5px; color: var(--ink-muted); font-weight: 400; margin-left: auto; }
+    .toolbox-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .toolbox-link { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 650; transition: border-color .2s, color .2s; }
+    .toolbox-link:hover { border-color: var(--primary); color: var(--primary); }
+    .toolbox-link .ti { font-size: 18px; }
+    .toolbox-link .ta { margin-left: auto; color: var(--ink-muted); }
+
     .footer { text-align: center; color: var(--ink-muted); font-size: 12.5px; padding: 0 20px 50px; }
     .footer p { margin-bottom: 4px; }
 
@@ -107,6 +118,7 @@
     .wechat-fab { position: fixed; right: 22px; bottom: 26px; z-index: 500; width: 56px; height: 56px; border: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 10px 26px -8px rgba(34,197,94,.85); }
     @media (max-width: 700px) {
       .cards, .steps { grid-template-columns: 1fr; }
+      .toolbox-links { grid-template-columns: 1fr; }
       .hero { padding-top: 44px; }
       .modal img { width: 200px; height: 200px; }
     }
@@ -247,6 +259,26 @@
       <h2>先把免费资料领了，不吃亏</h2>
       <p>扫下方二维码加微信，整理好的进阶资料直接发给你</p>
       <button class="btn btn-primary js-qr" type="button">扫码领取 →</button>
+    </section>
+
+    <!-- 运营工具箱：仅站主自用，非对外服务 -->
+    <section class="toolbox">
+      <div class="toolbox-head">
+        <span class="dot"></span>运营工具箱
+        <span class="toolbox-note">站主自用 · 对外服务请忽略</span>
+      </div>
+      <div class="toolbox-links">
+        <a class="toolbox-link" href="../xhs/index.html">
+          <span class="ti">📕</span>
+          <span>30 天小红书引流文案</span>
+          <span class="ta">→</span>
+        </a>
+        <a class="toolbox-link" href="../wechat/index.html">
+          <span class="ti">💬</span>
+          <span>微信成交话术模板</span>
+          <span class="ta">→</span>
+        </a>
+      </div>
     </section>
 
     <footer class="footer">
