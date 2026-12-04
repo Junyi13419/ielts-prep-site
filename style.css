@@ -723,6 +723,11 @@ html[data-theme="dark"] .daily-card { background: linear-gradient(120deg, #1c214
 .fav-btn:hover { color: #f59e0b; border-color: #f59e0b; transform: scale(1.06); }
 .fav-btn.active { color: #f59e0b; border-color: #f59e0b; background: #fffbeb; }
 html[data-theme="dark"] .fav-btn.active { background: #3a2f10; }
+.res-update-badge {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; margin-left: 8px;
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink-soft);
+}
 .fav-filter {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
   padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
