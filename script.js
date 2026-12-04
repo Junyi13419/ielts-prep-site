@@ -243,6 +243,15 @@ document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el
   if (nextBtn) nextBtn.addEventListener('click', () => { idx++; show(idx); });
 })();
 
+// ===== 资源库更新日期角标 =====
+(function () {
+  const badge = document.getElementById('resUpdateBadge');
+  if (!badge) return;
+  const d = new Date();
+  const dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  badge.textContent = '🗓 ' + dateStr + ' 更新';
+})();
+
 // ===== PWA Service Worker 注册 =====
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
