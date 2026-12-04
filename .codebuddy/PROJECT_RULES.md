@@ -26,3 +26,15 @@
 - 小红书主页链接（用户本人）：`https://www.xiaohongshu.com/user/profile/662371840000000003030326`，出现在主站导航栏按钮与 `practice-atlas/index.html` 的 hero 按钮两处。
 - 第三方资源：`practice/` 源自 my-ielts（禁商用），`practice-atlas/` 源自 IELTS-practice（GPL-3.0，作者反对二次分发）。`practice-atlas/index.html` 中"项目仅授权 ZYZ Reading Walks 提供分发，小红书号：276752989"为原作者署名声明，保留勿删。
 - 备份包为一次性云端快照，非自动同步：`/workspace/备份说明.md`。
+
+## 资源库去重规则（用户明确要求，2026-12-04）
+
+**往资源库 `index.html` 添加任何新资源前，必须先查重，重复的一律不加。**
+
+- 查重脚本：`/workspace/.codebuddy/scripts/dedupe.py`（以 index.html 现有卡片为唯一数据源）
+  - 全量扫描：`python3 /workspace/.codebuddy/scripts/dedupe.py scan`
+  - 加之前单条校验：`python3 /workspace/.codebuddy/scripts/dedupe.py check "名称" "URL"`
+    - 退出码 0 = 可添加；退出码 1 = 重复，跳过。
+- 判重维度：`data-res` 标识、卡片标题（归一化）、外链（本站内置工具按路径区分，外部站点按主机名区分故"换名字/换路径也不算新资源"）。
+- 前端 `script.js` 有运行时兜底：即便误插入重复 `data-res` 卡片，也自动隐藏，不影响访客。
+- 每日自动更新资源库的标准流程：全网搜索 → 逐条 `check` → 只把判定为可添加的写成新卡片追加 → `scan` 复核无重复 → 发布线上 → GitHub 同步。

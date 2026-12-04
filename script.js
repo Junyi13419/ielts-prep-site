@@ -252,6 +252,21 @@ document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el
   badge.textContent = '🗓 ' + dateStr + ' 更新';
 })();
 
+// ===== 资源库运行时去重（防止误加重复卡片） =====
+(function () {
+  const cards = document.querySelectorAll('.res-card[data-res]');
+  const seen = new Set();
+  cards.forEach((card) => {
+    const key = card.getAttribute('data-res');
+    if (seen.has(key)) {
+      card.style.display = 'none';
+      console.warn('[去重] 已隐藏重复资源卡片：' + key);
+    } else {
+      seen.add(key);
+    }
+  });
+})();
+
 // ===== PWA Service Worker 注册 =====
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
