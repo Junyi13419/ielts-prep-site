@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>词库宝库导航 · 雅思备考网</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f7f8fc; color: #10162b; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 70px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #6366f1;
+      font-weight: 700; text-decoration: none; margin-bottom: 24px; }
+    .back:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #0f766e, #0ea5e9); border-radius: 22px;
+      padding: 40px 36px; color: #fff; box-shadow: 0 18px 50px -20px rgba(14,165,233,.6); margin-bottom: 24px; }
+    .hero h1 { font-size: 31px; letter-spacing: -.5px; margin-bottom: 10px; }
+    .hero p { font-size: 15px; opacity: .93; max-width: 700px; }
+    .scores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .score { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.32);
+      padding: 6px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); }
+    .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 13px 17px; font-size: 13px; color: #92400e; margin-bottom: 30px; }
+    h2.sec { font-size: 22px; margin: 34px 0 6px; display: flex; align-items: center; gap: 10px; }
+    .sec-sub { color: #8a93a7; font-size: 13.5px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cat { background: #fff; border: 1px solid #e7eaf2; border-radius: 16px; padding: 18px 18px 14px;
+      text-decoration: none; color: inherit; transition: transform .18s, box-shadow .18s; display: block; }
+    .cat:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -14px rgba(24,32,74,.3); }
+    .cat .top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .cat .emoji { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+      font-size: 19px; background: var(--soft); flex-shrink: 0; }
+    .cat h3 { font-size: 16px; }
+    .cat .cnt { font-size: 12px; font-weight: 700; color: var(--c); margin-left: auto; white-space: nowrap; }
+    .cat .desc { font-size: 12.5px; color: #8a93a7; line-height: 1.5; }
+    .ielts-box { background: #fff; border: 1px solid #e7eaf2; border-radius: 18px; padding: 22px 24px;
+      box-shadow: 0 8px 24px -12px rgba(24,32,74,.18); }
+    .word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; }
+    .word { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px;
+      border-radius: 10px; font-size: 13.5px; color: #334155; text-decoration: none; background: #f8f9fd;
+      transition: background .18s, color .18s; }
+    .word:hover { background: #eef2ff; color: #4338ca; }
+    .word .dl { color: #0ea5e9; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gcard { background: #fff; border: 1px solid #e7eaf2; border-radius: 16px; padding: 20px; }
+    .gcard h3 { font-size: 16px; margin-bottom: 8px; }
+    .gcard p { font-size: 13px; color: #64748b; }
+    .footer { text-align: center; color: #8a93a7; font-size: 12.5px; margin-top: 40px; line-height: 1.9; }
+    .footer a { color: #6366f1; text-decoration: none; }
+    @media (max-width: 760px) {
+      .grid, .guide { grid-template-columns: repeat(2, 1fr); }
+      .word-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 22px; } .hero h1 { font-size: 24px; }
+    }
+    @media (max-width: 520px) { .grid, .guide { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html?sharecode=ZPAPPTY4KA">← 返回资源总库</a>
+
+    <div class="hero">
+      <h1>全网最全英语单词词库</h1>
+      <p>English Vocabulary Vault —— 从小学基础到考博学术、从雅思托福到程序员英语，960+ 本词书、数十万词条，一站式免费词汇资源宝库。统一 IPA 音标 + 权威释义，可直导 Anki、Quizlet、欧路词典。</p>
+      <div class="scores">
+        <span class="score">📚 960+ 本词书</span>
+        <span class="score">🔤 数十万词条</span>
+        <span class="score">🏆 19 大分类</span>
+        <span class="score">🆓 永久免费</span>
+      </div>
+    </div>
+
+    <div class="note">
+      ⚠️ 本站仅做导航，所有词表文件均存放于第三方仓库，点击「下载/打开」会跳转到原仓库，内容版权归原作者所有。原仓库声明仅供个人非商业学习使用，请勿用于商业用途。
+    </div>
+
+    <h2 class="sec">🏆 雅思专项 · 28 本核心词表</h2>
+    <p class="sec-sub">词以类记、王陆 807 听说读写、剑桥真词汇、乱序版……屠鸭词汇一站备齐。点击即可跳转原仓库打开并下载。</p>
+    <div class="ielts-box">
+      <div class="word-grid">
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/IELTS%E8%AF%8D%E6%B1%87%E8%AF%8D%E4%BB%A5%E7%B1%BB%E8%AE%B0.xlsx" target="_blank" rel="noopener"><span>IELTS词汇词以类记</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E7%8E%8B%E9%99%86807%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E5%90%AC%E5%8A%9B%E7%AC%AC2%E7%89%88.xlsx" target="_blank" rel="noopener"><span>王陆807雅思词汇听力第2版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E7%8E%8B%E9%99%86807%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E5%8F%A3%E8%AF%AD%E7%AC%AC2%E7%89%88.xlsx" target="_blank" rel="noopener"><span>王陆807雅思词汇口语第2版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E7%8E%8B%E9%99%86807%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E9%98%85%E8%AF%BB%E7%AC%AC2%E7%89%88.xlsx" target="_blank" rel="noopener"><span>王陆807雅思词汇阅读第2版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E7%8E%8B%E9%99%86807%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E5%86%99%E4%BD%9C%E7%AC%AC2%E7%89%88.xlsx" target="_blank" rel="noopener"><span>王陆807雅思词汇写作第2版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E5%89%91%E6%A1%A5%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E7%B2%BE%E5%85%B8.xlsx" target="_blank" rel="noopener"><span>剑桥雅思词汇精典</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E6%A0%87%E5%87%86%E8%AF%8D%E6%B1%873800.xlsx" target="_blank" rel="noopener"><span>雅思标准词汇3800</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E6%A0%87%E5%87%86%E8%AF%8D%E6%B1%873800%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%89.xlsx" target="_blank" rel="noopener"><span>雅思标准词汇3800（第二版）</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E7%9C%9F%E8%AF%8D%E6%B1%87%EF%BC%88%E7%AC%AC3%E7%89%88%EF%BC%89.xlsx" target="_blank" rel="noopener"><span>雅思真词汇（第3版）</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E7%9C%9F%E8%AF%8D%E6%B1%87%EF%BC%88%E7%AC%AC4%E7%89%88%EF%BC%89.xlsx" target="_blank" rel="noopener"><span>雅思真词汇（第4版）</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E7%9C%9F%E8%AF%8D%E6%B1%87%EF%BC%88%E7%AC%AC5%E7%89%88%EF%BC%89.xlsx" target="_blank" rel="noopener"><span>雅思真词汇（第5版）</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E7%9C%9F%E8%AF%8D%E6%B1%87%EF%BC%88%E7%AC%AC6%E7%89%88%EF%BC%89.xlsx" target="_blank" rel="noopener"><span>雅思真词汇（第6版）</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E7%9C%9F%E7%BB%8F.xlsx" target="_blank" rel="noopener"><span>雅思词汇真经</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E8%83%9C%E7%BB%8F.xlsx" target="_blank" rel="noopener"><span>雅思词汇胜经</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/2016%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E8%83%9C%E7%BB%8F.xlsx" target="_blank" rel="noopener"><span>2016雅思词汇胜经</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E5%8A%A0%E5%BC%BA%E7%89%88.xlsx" target="_blank" rel="noopener"><span>雅思词汇加强版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E4%B9%B1%E5%BA%8F%E7%89%88.xlsx" target="_blank" rel="noopener"><span>雅思词汇乱序版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E4%B9%B1%E5%BA%8F%E4%BE%BF%E6%90%BA%E7%89%88.xlsx" target="_blank" rel="noopener"><span>雅思词汇乱序便携版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/2013%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E4%B9%B1%E5%BA%8F%E7%89%88.xlsx" target="_blank" rel="noopener"><span>2013雅思词汇乱序版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/2017%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E4%B9%B1%E5%BA%8F%E7%89%88.xlsx" target="_blank" rel="noopener"><span>2017雅思词汇乱序版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E5%BF%B5%E5%BF%B5%E4%B8%8D%E5%BF%98%E4%B9%B1%E5%BA%8F%E7%89%88.xlsx" target="_blank" rel="noopener"><span>雅思词汇念念不忘乱序版</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E5%88%86%E7%BA%A7%E8%AF%8D%E6%B1%8721%E5%A4%A9%E8%BF%9B%E9%98%B6.xlsx" target="_blank" rel="noopener"><span>雅思分级词汇21天进阶</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/7%E5%A4%A9%E6%90%9E%E5%AE%9A%E9%9B%85%E6%80%9D%E9%AB%98%E9%A2%91%E6%A0%B8%E5%BF%83%E8%AF%8D.xlsx" target="_blank" rel="noopener"><span>7天搞定雅思高频核心词</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E5%8D%95%E8%AF%8D%E5%AF%86%E7%A0%81%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E8%AE%B0%E5%BF%86%E6%B3%95.xlsx" target="_blank" rel="noopener"><span>单词密码雅思词汇记忆法</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E7%8E%8B%E5%86%AC%E6%A2%85%E9%9B%85%E6%80%9D%E8%AF%8D%E6%B1%87%E8%BF%87%E7%9B%AE%E4%B8%8D%E5%BF%98.xlsx" target="_blank" rel="noopener"><span>王冬梅雅思词汇过目不忘</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%9B%85%E6%80%9D%E8%AF%8D%E7%BB%84%E5%BF%85%E5%A4%87.xlsx" target="_blank" rel="noopener"><span>雅思词组必备</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/2015%E9%9B%85%E6%80%9D%E8%AF%8D%E7%BB%84%E5%BF%85%E5%A4%87.xlsx" target="_blank" rel="noopener"><span>2015雅思词组必备</span><span class="dl">下载 ↗</span></a>
+        <a class="word" href="https://github.com/junyi413/english/blob/main/7.%E9%9B%85%E6%80%9D/%E9%B8%AD%E5%9C%88%E9%9B%85%E6%80%9D%E6%A0%B8%E5%BF%83%E8%AF%8D.xlsx" target="_blank" rel="noopener"><span>鸭圈雅思核心词</span><span class="dl">下载 ↗</span></a>
+      </div>
+    </div>
+
+    <h2 class="sec">📂 词库全景 · 19 大分类</h2>
+    <p class="sec-sub">点击分类直达原仓库对应目录，按学段、考试、专业场景划分，检索精准。</p>
+    <div class="grid">
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/1.%E5%85%A8%E5%9B%BD%E5%90%84%E5%A4%A7%E6%95%99%E6%9D%90%E7%89%88%E6%9C%AC%E4%B8%AD%E5%B0%8F%E5%AD%A6%E5%90%8C%E6%AD%A5" target="_blank" rel="noopener" style="--c:#0ea5e9; --soft:#0ea5e922;">
+        <div class="top"><span class="emoji">🎒</span><h3>中小学同步教材</h3><span class="cnt">328 本</span></div>
+        <div class="desc">人教/外研/北师大等各学期</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/2.%E4%B8%AD%E8%80%83" target="_blank" rel="noopener" style="--c:#f43f5e; --soft:#f43f5e22;">
+        <div class="top"><span class="emoji">📕</span><h3>中考词汇</h3><span class="cnt">9 本</span></div>
+        <div class="desc">考纲核心词、常考短语</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/2.%E9%AB%98%E8%80%83" target="_blank" rel="noopener" style="--c:#f59e0b; --soft:#f59e0b22;">
+        <div class="top"><span class="emoji">🎓</span><h3>高考词汇</h3><span class="cnt">47 本</span></div>
+        <div class="desc">3500 词、高频冲刺</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/3.%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD" target="_blank" rel="noopener" style="--c:#6366f1; --soft:#6366f122;">
+        <div class="top"><span class="emoji">📚</span><h3>大学英语</h3><span class="cnt">69 本</span></div>
+        <div class="desc">全新版/新视野/新编</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/3.%E5%9B%9B%E7%BA%A7" target="_blank" rel="noopener" style="--c:#8b5cf6; --soft:#8b5cf622;">
+        <div class="top"><span class="emoji">4️⃣</span><h3>四级词汇</h3><span class="cnt">30 本</span></div>
+        <div class="desc">恋练有词、星火、闪过</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/3.%E4%B8%93%E5%9B%9B" target="_blank" rel="noopener" style="--c:#a855f7; --soft:#a855f722;">
+        <div class="top"><span class="emoji">🔤</span><h3>专四词汇</h3><span class="cnt">15 本</span></div>
+        <div class="desc">大纲 8000 词、华研</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/4.%E5%85%AD%E7%BA%A7" target="_blank" rel="noopener" style="--c:#6366f1; --soft:#6366f122;">
+        <div class="top"><span class="emoji">6️⃣</span><h3>六级词汇</h3><span class="cnt">46 本</span></div>
+        <div class="desc">核心速记、黄皮书</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/4.%E4%B8%93%E5%85%AB" target="_blank" rel="noopener" style="--c:#a855f7; --soft:#a855f722;">
+        <div class="top"><span class="emoji">🔠</span><h3>专八词汇</h3><span class="cnt">14 本</span></div>
+        <div class="desc">大纲词、星火、华研</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/5.%E8%80%83%E7%A0%94" target="_blank" rel="noopener" style="--c:#ef4444; --soft:#ef444422;">
+        <div class="top"><span class="emoji">🔥</span><h3>考研英语</h3><span class="cnt">190 本</span></div>
+        <div class="desc">红宝书、恋练有词</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/6.%E7%A0%94%E7%A9%B6%E7%94%9F" target="_blank" rel="noopener" style="--c:#14b8a6; --soft:#14b8a622;">
+        <div class="top"><span class="emoji">🎓</span><h3>研究生英语</h3><span class="cnt">9 本</span></div>
+        <div class="desc">公共英语、听说读写</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/6.%E8%80%83%E5%8D%9A" target="_blank" rel="noopener" style="--c:#0ea5e9; --soft:#0ea5e922;">
+        <div class="top"><span class="emoji">📖</span><h3>考博词汇</h3><span class="cnt">6 本</span></div>
+        <div class="desc">10000 词口袋书</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/7.%E9%9B%85%E6%80%9D" target="_blank" rel="noopener" style="--c:#eab308; --soft:#eab30822;">
+        <div class="top"><span class="emoji">🏆</span><h3>雅思词汇</h3><span class="cnt">28 本</span></div>
+        <div class="desc">王陆807、词以类记、真词汇</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/7.%E6%89%98%E7%A6%8F" target="_blank" rel="noopener" style="--c:#3b82f6; --soft:#3b82f622;">
+        <div class="top"><span class="emoji">✈️</span><h3>托福词汇</h3><span class="cnt">21 本</span></div>
+        <div class="desc">词以类记、21天突破</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/8.%E5%95%86%E5%8A%A1%E8%8B%B1%E8%AF%AD" target="_blank" rel="noopener" style="--c:#22c55e; --soft:#22c55e22;">
+        <div class="top"><span class="emoji">💼</span><h3>商务英语 BEC</h3><span class="cnt">4 本</span></div>
+        <div class="desc">初/中/高级核心词</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/8.%E5%9B%BD%E9%99%85%E8%8B%B1%E8%AF%AD" target="_blank" rel="noopener" style="--c:#06b6d4; --soft:#06b6d422;">
+        <div class="top"><span class="emoji">🌍</span><h3>国际英语教程</h3><span class="cnt">12 本</span></div>
+        <div class="desc">Interchange、Side by Side</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/8.%E6%96%B0%E4%B8%96%E7%BA%AA%E8%8B%B1%E4%B8%93" target="_blank" rel="noopener" style="--c:#8b5cf6; --soft:#8b5cf622;">
+        <div class="top"><span class="emoji">🏫</span><h3>英语专业教程</h3><span class="cnt">12 本</span></div>
+        <div class="desc">综合教程 1-8 册</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/8.%E6%96%B0%E6%A6%82%E5%BF%B5%E8%8B%B1%E8%AF%AD" target="_blank" rel="noopener" style="--c:#f97316; --soft:#f9731622;">
+        <div class="top"><span class="emoji">📘</span><h3>新概念英语</h3><span class="cnt">16 本+讲义</span></div>
+        <div class="desc">1-4 册 +108 篇名师讲义</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/9.%E6%89%87%E8%B4%9D%E8%8B%B1%E8%AF%AD%EF%BC%88IT%EF%BC%89" target="_blank" rel="noopener" style="--c:#64748b; --soft:#64748b22;">
+        <div class="top"><span class="emoji">💻</span><h3>计算机/程序员英语</h3><span class="cnt">18 本</span></div>
+        <div class="desc">计算机专业、Python/JAVA</div>
+      </a>
+      <a class="cat" href="https://github.com/junyi413/english/tree/main/9.%E5%85%B6%E4%BB%96%EF%BC%88%E6%9B%B4%E5%A4%9A%EF%BC%89" target="_blank" rel="noopener" style="--c:#a16207; --soft:#a1620722;">
+        <div class="top"><span class="emoji">📦</span><h3>SAT/GRE/GMAT 等</h3><span class="cnt">93 本</span></div>
+        <div class="desc">红宝书、词根词缀、外刊</div>
+      </a>
+    </div>
+
+    <h2 class="sec">🛠️ 导入主流记忆工具</h2>
+    <p class="sec-sub">词库统一为 .xlsx 格式，可零门槛导入 Anki、Quizlet、欧路/有道/扇贝。</p>
+    <div class="guide">
+      <div class="gcard"><h3>📱 Anki</h3><p>Excel 另存为 UTF-8 的 CSV → Anki「文件→导入」→ 字段映射：正面=单词、音标、背面=释义 → 用间隔重复算法科学记忆。</p></div>
+      <div class="gcard"><h3>📝 Quizlet</h3><p>复制「单词 + 释义」两列 → Quizlet 创建学习集 → 粘贴并选制表符分隔 → 手机 App 随时刷词卡。</p></div>
+      <div class="gcard"><h3>📖 欧路 / 有道 / 扇贝</h3><p>欧路生词本直接导入 Excel；有道、扇贝把词表转为每行一词的 .txt，桌面端导入后同步手机。</p></div>
+    </div>
+
+    <div class="footer">
+      资源来源：<a href="https://github.com/lilinji/English" target="_blank" rel="noopener">English Vocabulary Vault 社区整理</a>（原始仓库 lilinji/English）<br />
+      本站为雅思备考网公益导航整理，不托管、不转售任何词表文件；词库版权归原作者及出版社所有，仅供个人非商业学习。
+    </div>
+  </div>
+</body>
+</html>
