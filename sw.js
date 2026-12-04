@@ -1,5 +1,6 @@
 /* 雅思备考网 Service Worker — 静态资源离线缓存 */
-const CACHE = 'ielts-site-v1';
+// 版本号升级会触发 activate 清理旧缓存；每次发布改动后请递增此版本号。
+const CACHE = 'ielts-site-v2';
 
 // 只缓存导航站自身的核心小文件（不含 practice/practice-atlas 的大体积资源）
 const CORE = [
@@ -44,17 +45,15 @@ self.addEventListener('fetch', e => {
   // words/（词光）是独立应用，自带缓存策略，主站不介入，避免缓存膨胀
   if (url.pathname.indexOf('/words/') === 0) return;
 
+  // 网络优先（network-first）：先拿线上最新版本，成功则更新缓存；断网时才回退缓存。
+  // 这样每次发布后用户刷新即可看到新内容，不会卡在旧缓存上。
   e.respondWith(
-    caches.match(req).then(cached => {
-      // 网络优先更新（stale-while-revalidate）
-      const network = fetch(req).then(res => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => cached);
-      return cached || network;
-    })
+    fetch(req).then(res => {
+      if (res && res.status === 200) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
   );
 });
