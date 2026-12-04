@@ -41,6 +41,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // 只处理同源请求
   if (url.origin !== self.location.origin) return;
+  // words/（词光）是独立应用，自带缓存策略，主站不介入，避免缓存膨胀
+  if (url.pathname.indexOf('/words/') === 0) return;
 
   e.respondWith(
     caches.match(req).then(cached => {
