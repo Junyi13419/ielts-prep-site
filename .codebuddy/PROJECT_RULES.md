@@ -45,4 +45,5 @@
 - **体积优化关键**：原仓库约 650MB（7298 插画 + 22905 音频无法搬运）。本站只托管应用代码 + 词库 JSON（index.json + 73 个 entries 分片，7MB）+ sfx 音效（24 个）+ brand 图片，共约 15MB；**插画与单词音频走官方 CDN `https://0xlei.tech/words/atlas/`**（用 `<img>/<audio>` 标签加载，不受 CORS 限制；官方 CDN 无 CORS 头，故词库 JSON 和 sfx 的 `fetch()` 必须本地托管）。
 - **源码与改造**：临时源码在 `/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d76-f409b0208000/wa-src/`（稀疏克隆 + 从官方 CDN 拉取媒体清单外的 JSON/sfx/brand）。改造点：`src/atlas/data.ts` 的 img/audio 改用 `mediaUrl()` 指向 CDN；`config.ts`/`App.tsx`/`About.tsx`/`index.html` 去除 GitHub/开源字样，保留 CC BY 4.0 署名"Word Atlas contributors（词光）"；加 `.topbar-back` 返回主站入口。重新构建命令：`ATLAS_BASE=/words/ npm run build`，产物 `dist/` 拷到 `/workspace/words/`。
 - 主站 `sw.js` 已排除 `/words/` 路径，词光应用自带缓存策略，主站不介入。
+- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v2`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
 - 授权合规：代码 MIT，词库文本/插画/录音 CC BY 4.0（须署名，已在关于页保留），不可声称官方词表或承诺提分。
