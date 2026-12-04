@@ -1,6 +1,6 @@
 /* 雅思备考网 Service Worker — 静态资源离线缓存 */
 // 版本号升级会触发 activate 清理旧缓存；每次发布改动后请递增此版本号。
-const CACHE = 'ielts-site-v2';
+const CACHE = 'ielts-site-v3';
 
 // 只缓存导航站自身的核心小文件（不含 practice/practice-atlas 的大体积资源）
 const CORE = [
