@@ -66,6 +66,26 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
+// ===== 导航下拉：点击展开（移动端）+ 点击外部收起 =====
+document.querySelectorAll('.nav-drop-trigger').forEach(trigger => {
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    const drop = trigger.parentElement;
+    const willOpen = !drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop').forEach(d => d.classList.remove('open'));
+    if (willOpen) drop.classList.add('open');
+    trigger.setAttribute('aria-expanded', String(willOpen));
+  });
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-drop')) {
+    document.querySelectorAll('.nav-drop').forEach(d => {
+      d.classList.remove('open');
+      d.querySelector('.nav-drop-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+});
+
 // ===== 滚动显现动画 =====
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {

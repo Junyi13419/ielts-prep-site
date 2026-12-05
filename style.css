@@ -103,6 +103,46 @@ img { max-width: 100%; display: block; }
   background: var(--primary); transition: width .25s;
 }
 .nav-links a:hover::after { width: 100%; }
+
+/* 导航下拉菜单 */
+.nav-drop { position: relative; }
+.nav-drop-trigger {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 14px; font-weight: 600; color: var(--ink-soft);
+  background: none; border: none; cursor: pointer; padding: 0;
+  font-family: inherit; transition: color .2s; line-height: 1.4;
+}
+.nav-drop-trigger:hover, .nav-drop:hover .nav-drop-trigger { color: var(--primary); }
+.nav-drop-trigger .caret { font-size: 11px; transition: transform .2s; }
+.nav-drop:hover .nav-drop-trigger .caret { transform: rotate(180deg); }
+.nav-drop-menu {
+  position: absolute; top: calc(100% + 14px); left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  min-width: 236px; padding: 8px;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: 0 18px 44px -16px rgba(24,32,74,.35);
+  opacity: 0; visibility: hidden; transition: .2s; z-index: 50;
+}
+.nav-drop::before {
+  content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: 40px; height: 16px;
+}
+.nav-drop:hover .nav-drop-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.nav-drop-menu a {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 11px; border-radius: 10px; text-decoration: none;
+  color: var(--ink); white-space: nowrap; font-size: 13px;
+}
+.nav-drop-menu a::after { display: none; }
+.nav-drop-menu a:hover { background: var(--bg-soft); color: var(--primary); }
+.nav-drop-menu .dm-ico {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 17px;
+  background: var(--bg-soft); border-radius: 9px;
+}
+.nav-drop-menu a strong { display: block; font-size: 13.5px; font-weight: 700; }
+.nav-drop-menu a small { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 1px; }
+.nav-drop-menu a:hover .dm-ico { background: rgba(99,102,241,.12); }
 .nav-toggle {
   display: none; flex-direction: column; gap: 5px;
   background: none; border: none; cursor: pointer; padding: 6px;
@@ -495,9 +535,22 @@ html[data-theme="dark"] .new-drop {
     transition: .3s;
   }
   .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nav-links a:last-child { border-bottom: none; }
+  .nav-links > a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav-toggle { display: flex; }
+  /* 移动端下拉：静态内嵌，点击展开 */
+  .nav-drop { width: 100%; }
+  .nav-drop-trigger { width: 100%; justify-content: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav-drop-trigger .caret { margin-left: auto; }
+  .nav-drop::before { display: none; }
+  .nav-drop-menu {
+    position: static; transform: none; opacity: 1; visibility: visible;
+    min-width: 0; box-shadow: none; border: none; background: none;
+    padding: 4px 0 8px 8px; display: none;
+  }
+  .nav-drop.open .nav-drop-menu { display: block; }
+  .nav-drop.open .nav-drop-trigger .caret { transform: rotate(180deg); color: var(--primary); }
+  .nav-drop-menu a { padding: 9px 10px; }
+  .nav-drop-menu .dm-ico { width: 30px; height: 30px; font-size: 15px; }
   .hero { padding-top: 60px; }
   .hero-stats { gap: 18px; }
   .stat-divider { display: none; }
