@@ -159,7 +159,7 @@ img { max-width: 100%; display: block; }
 .hero {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 90px 24px 70px;
+  padding: 90px 24px 44px;
 }
 .hero-content { max-width: 820px; }
 .badge {
@@ -817,3 +817,151 @@ html[data-theme="dark"] .btn-ghost { background: var(--bg-soft); color: var(--in
 html[data-theme="dark"] .badge { background: var(--bg-soft); }
 html[data-theme="dark"] .search-box input { color: var(--ink); }
 html[data-theme="dark"] .fav-btn.active { color: #fbbf24; }
+
+/* ============================================================
+   广告招商位
+   ============================================================ */
+.ad-slot { position: relative; margin: 0 auto; }
+.ad-slot-carousel { overflow: visible; }
+
+.ad-viewport { position: relative; border-radius: 16px; overflow: hidden; }
+.ad-slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity .45s ease, transform .45s ease; transform: scale(.99);
+  cursor: pointer;
+}
+.ad-slide.active { opacity: 1; visibility: visible; transform: scale(1); position: relative; }
+
+.ad-card {
+  position: relative; display: flex; align-items: center; gap: 18px;
+  background: var(--ad-bg); border-radius: 16px; padding: 22px 26px;
+  color: #fff; overflow: hidden; min-height: 108px;
+  box-shadow: 0 14px 34px -16px rgba(24,32,74,.45);
+}
+.ad-card::after {
+  content: ""; position: absolute; right: -30px; top: -30px;
+  width: 190px; height: 190px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+}
+.ad-ico {
+  width: 52px; height: 52px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 26px;
+  background: rgba(255,255,255,.2); border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.28); position: relative; z-index: 1;
+}
+.ad-body { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.ad-tag {
+  display: inline-block; font-size: 11px; font-weight: 800;
+  background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.32);
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 7px; letter-spacing: .5px;
+}
+.ad-title { font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -.3px; }
+.ad-desc { font-size: 13px; opacity: .92; margin-top: 4px; line-height: 1.5; }
+.ad-cta {
+  flex-shrink: 0; position: relative; z-index: 1;
+  background: #fff; color: var(--ink); font-size: 13px; font-weight: 800;
+  padding: 9px 18px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgba(0,0,0,.35);
+}
+/* 合规广告标识 */
+.ad-badge {
+  position: absolute; right: 10px; bottom: 8px; z-index: 2;
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,.75);
+  background: rgba(0,0,0,.18); border-radius: 4px; padding: 1px 6px;
+  letter-spacing: .5px;
+}
+/* 图片广告 */
+.ad-card-img { padding: 0; min-height: 0; }
+.ad-card-img img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+/* 轮播控件 */
+.ad-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.92); color: #1e293b; border: none;
+  font-size: 20px; line-height: 1; display: grid; place-items: center;
+  box-shadow: 0 4px 12px -4px rgba(0,0,0,.4);
+  opacity: 0; transition: opacity .2s, transform .2s;
+}
+.ad-slot:hover .ad-arrow { opacity: 1; }
+.ad-arrow:hover { transform: translateY(-50%) scale(1.1); }
+.ad-prev { left: 10px; } .ad-next { right: 10px; }
+.ad-dots {
+  position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 5;
+  padding: 4px 8px; border-radius: 999px;
+  background: rgba(15,18,32,.28); backdrop-filter: blur(4px);
+}
+.ad-dot {
+  width: 7px; height: 7px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.55); border: none; transition: .2s;
+}
+.ad-dot.active { background: #fff; width: 18px; border-radius: 4px; }
+
+/* 资源库内嵌位：跨两列 */
+.ad-slot-inline { grid-column: 1 / -1; }
+.ad-slot-inline .ad-card { min-height: 92px; }
+
+/* 顶部横幅：贴边通栏 */
+.ad-slot-top { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 26px; }
+.ad-slot-top .ad-card { min-height: 96px; }
+
+/* 底部横幅 */
+.ad-slot-bottom { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 40px; }
+
+/* 招租说明条 */
+.ad-hint {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-muted); font-weight: 600;
+  margin-top: 8px;
+}
+.ad-hint::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: #f59e0b; flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .ad-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+  .ad-title { font-size: 16px; }
+  .ad-desc { font-size: 12px; }
+  .ad-ico { width: 44px; height: 44px; font-size: 21px; }
+  .ad-cta { align-self: stretch; text-align: center; }
+  .ad-slot-top, .ad-slot-bottom { padding-left: 20px; padding-right: 20px; }
+}
+
+/* ============================================================
+   访站统计 + 广告招租
+   ============================================================ */
+.visit-counter {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 10px;
+  margin-top: 14px; padding: 9px 16px;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 999px; width: fit-content; margin-left: auto; margin-right: auto;
+  font-size: 12.5px; color: var(--ink-soft); font-weight: 600;
+}
+.vc-item { display: inline-flex; align-items: center; gap: 5px; }
+.vc-item b { color: var(--primary); font-weight: 800; font-size: 13.5px; }
+.vc-ico { font-size: 13px; }
+.vc-sep { width: 1px; height: 12px; background: var(--line); }
+.vc-tip {
+  font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: rgba(245,158,11,.14); color: #b45309;
+}
+.vc-tip.live { background: rgba(16,185,129,.14); color: #047857; }
+html[data-theme="dark"] .vc-tip { color: #fbbf24; }
+html[data-theme="dark"] .vc-tip.live { color: #34d399; }
+
+.ad-rent {
+  margin-top: 12px; font-size: 12.5px; color: var(--ink-soft); font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.ad-rent a { color: #f59e0b; font-weight: 800; text-decoration: none; }
+.ad-rent a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .visit-counter { font-size: 11.5px; padding: 8px 12px; gap: 7px; }
+  .vc-item b { font-size: 12.5px; }
+  .ad-rent { font-size: 11.5px; }
+}
