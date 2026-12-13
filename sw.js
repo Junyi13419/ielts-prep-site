@@ -1,6 +1,6 @@
 /* 雅思备考网 Service Worker — 静态资源离线缓存 */
 // 版本号升级会触发 activate 清理旧缓存；每次发布改动后请递增此版本号。
-const CACHE = 'ielts-site-v5';
+const CACHE = 'ielts-site-v6';
 
 // 只缓存导航站自身的核心小文件（不含 practice/practice-atlas 的大体积资源）
 const CORE = [
@@ -19,7 +19,11 @@ const CORE = [
   './teacher/wechat-qr.png',
   './learn/index.html',
   './learn/words.js',
-  './awesome/index.html'
+  './awesome/index.html',
+  './ad/index.html',
+  './ads.js',
+  './adslot.js',
+  './stats.js'
 ];
 
 self.addEventListener('install', e => {
