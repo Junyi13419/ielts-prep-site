@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>广告位招租 · 雅思备考网·YASIBEIKAO</title>
+  <meta name="description" content="雅思备考网广告位招商：顶部横幅、资源库推荐位、底部横幅、侧边竖版位，按展示计费，文字卡与图片卡均可，扫码微信咨询。" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="apple-touch-icon" href="../icon-192.png" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6366f1; --primary-2: #8b5cf6;
+      --ink: #10162b; --ink-soft: #5a6478; --ink-muted: #8a93a7;
+      --line: #e7eaf2; --bg: #f7f8fc; --radius: 20px;
+      --amber: #f59e0b; --green: #10b981; --rose: #f43f5e;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.75;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; }
+
+    /* 顶部 */
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(247,248,252,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.5px; text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 17px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
+    .brand-mark svg { width: 19px; height: 19px; display: block; }
+    .brand-text { font-size: 16px; white-space: nowrap; }
+    .brand-en { font-size: 10px; font-weight: 700; color: var(--primary); letter-spacing: .5px; margin-left: 1px; }
+    .back { font-size: 14px; color: var(--primary); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .back:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 62px 20px 46px; }
+    .kicker { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--primary); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(30px, 5.2vw, 46px); letter-spacing: -1.5px; line-height: 1.2; margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(100deg, var(--primary), var(--primary-2), #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { font-size: 16px; color: var(--ink-soft); max-width: 640px; margin: 0 auto 26px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 13px; font-size: 14px; font-weight: 750; cursor: pointer; border: none; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 12px 28px -10px rgba(99,102,241,.8); }
+    .btn-primary:hover { transform: translateY(-3px); }
+    .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--ink); box-shadow: 0 8px 24px -12px rgba(24,32,74,.18); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* 通用区块 */
+    .section { margin-bottom: 60px; }
+    .sec-title { font-size: 26px; letter-spacing: -.8px; margin-bottom: 8px; text-align: center; }
+    .sec-sub { text-align: center; color: var(--ink-soft); font-size: 14px; margin-bottom: 30px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 8px 24px -12px rgba(24,32,74,.18); }
+
+    /* 广告位卡片 */
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .slot { scroll-margin-top: 90px; }
+    .slot-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .slot-ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--soft); flex-shrink: 0; }
+    .slot h3 { font-size: 19px; letter-spacing: -.4px; }
+    .slot .tag { font-size: 11px; font-weight: 800; color: var(--accent); background: var(--soft); padding: 3px 10px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+    .slot p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 14px; }
+    .slot ul { display: grid; gap: 7px; margin-bottom: 16px; }
+    .slot ul li { font-size: 13.5px; padding-left: 22px; position: relative; }
+    .slot ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+    .slot-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { font-size: 12px; font-weight: 700; color: var(--ink-soft); background: #f3f5fb; border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; }
+
+    /* 位置示意图 */
+    .mock { background: #f3f5fb; border: 1px dashed #d3d9e8; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .mock-label { font-size: 11px; font-weight: 800; color: var(--ink-muted); letter-spacing: 1px; margin-bottom: 10px; }
+    .mock-bar { border-radius: 8px; font-size: 11px; font-weight: 800; color: #fff; display: grid; place-items: center; text-align: center; padding: 6px; }
+    .mock-line { height: 9px; border-radius: 5px; background: #dde3f0; margin-bottom: 7px; }
+    .mock-line.short { width: 62%; }
+    .mock-line.mid { width: 82%; }
+    .mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px; }
+    .mock-grid i { display: block; height: 26px; border-radius: 6px; background: #dde3f0; }
+    .mock-grid i.on { background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
+    .mock-target { background: linear-gradient(135deg, var(--accent), #fb7185); box-shadow: 0 6px 16px -8px rgba(244,63,94,.9); }
+
+    /* 素材 / 报价 */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .two-col h3 { font-size: 18px; margin-bottom: 10px; }
+    .two-col p { font-size: 14px; color: var(--ink-soft); }
+    .list { display: grid; gap: 9px; margin-top: 12px; }
+    .list li { font-size: 14px; padding-left: 24px; position: relative; }
+    .list li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+    .list li b { font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+    th { font-size: 12.5px; color: var(--ink-muted); font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+    td strong { font-weight: 800; }
+    .price-note { font-size: 12.5px; color: var(--ink-muted); margin-top: 12px; }
+
+    /* 流程 */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; text-align: center; }
+    .step-num { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin: 0 auto 12px; font-size: 16px; font-weight: 850; color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
+    .step h4 { font-size: 15.5px; margin-bottom: 5px; }
+    .step p { font-size: 13px; color: var(--ink-soft); }
+
+    /* 联系 */
+    .contact { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; }
+    .qr-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; }
+    .qr-box img { width: 100%; border-radius: 12px; display: block; }
+    .qr-tip { font-size: 12px; color: var(--ink-muted); margin-top: 10px; }
+    .contact h3 { font-size: 20px; margin-bottom: 8px; }
+    .contact p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 12px; }
+    .contact .tips { display: grid; gap: 8px; margin: 14px 0 18px; }
+    .contact .tips li { font-size: 14px; padding-left: 24px; position: relative; list-style: none; }
+    .contact .tips li::before { content: "▸"; position: absolute; left: 6px; color: var(--primary); font-weight: 900; }
+
+    /* FAQ */
+    .faq { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: none; }
+    .faq summary { padding: 17px 22px; font-size: 15px; font-weight: 750; cursor: pointer; list-style: none; position: relative; padding-right: 44px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--primary); font-weight: 800; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq .ans { padding: 0 22px 18px; font-size: 14px; color: var(--ink-soft); }
+
+    footer { text-align: center; padding: 34px 20px 46px; font-size: 13px; color: var(--ink-muted); border-top: 1px solid var(--line); margin-top: 40px; }
+    footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .slots, .two-col, .contact { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 44px 18px 34px; }
+      .contact { gap: 20px; }
+      .qr-box { max-width: 220px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z" fill="currentColor" stroke="none"/>
+            <path d="M6 12v5c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-5"/>
+            <path d="M22 10v6"/>
+            <circle cx="22" cy="17" r="1.3" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">雅思备考网<span class="brand-en">·YASIBEIKAO</span></span>
+      </a>
+      <a href="../index.html" class="back">← 返回首页</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="kicker">广告位招租 · 合作咨询</span>
+    <h1>雅思备考网 <span>广告位招租</span></h1>
+    <p>本站定位是「免费雅思备考资源站」，流量真实、垂直度高，全部广告位均带「广告」标识、不与自有资源混淆。当前 3 个在投位置 + 1 个可新增位置开放招商，支持文字卡与图片卡，按周期合作。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#slots">👇 看可用位置</a>
+      <a class="btn btn-ghost" href="#contact">💬 扫码咨询</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- 广告位一览 -->
+    <section class="section" id="slots">
+      <h2 class="sec-title">可招租位置一览</h2>
+      <p class="sec-sub">前三个位置已在站内运行（5 秒自动切换、悬停暂停、手机端可滑动），素材上架后立即全站生效</p>
+
+      <div class="slots">
+
+        <!-- 顶部横幅 -->
+        <div class="card slot" id="top-slot" style="--accent:#f43f5e; --soft:#fff1f3;">
+          <div class="slot-head">
+            <span class="slot-ico">📢</span>
+            <h3>顶部横幅位</h3>
+            <span class="tag">首屏曝光</span>
+          </div>
+          <div class="mock">
+            <div class="mock-label">页面位置示意</div>
+            <div class="mock-bar mock-target" style="margin-bottom:8px;">顶部横幅广告位（导航下方 · 搜索工具栏上方）</div>
+            <div class="mock-line mid"></div>
+            <div class="mock-line short"></div>
+          </div>
+          <p>进站第一眼就能看到，横跨整屏宽度，适合课程招生、资料包、社群引流、工具推荐等强曝光需求。</p>
+          <ul>
+            <li>全宽横幅，文字卡 / 图片卡均可</li>
+            <li>默认 5 秒轮播一次，可指定时段包段</li>
+            <li>配「广告」角标，合规清晰</li>
+          </ul>
+          <div class="slot-meta">
+            <span class="chip">图片建议 1200×200</span>
+            <span class="chip">文案 ≤ 24 字</span>
+            <span class="chip">支持外链</span>
+          </div>
+        </div>
+
+        <!-- 资源库推荐位 -->
+        <div class="card slot" id="side-slot" style="--accent:#f59e0b; --soft:#fffbeb;">
+          <div class="slot-head">
+            <span class="slot-ico">📌</span>
+            <h3>资源库推荐位</h3>
+            <span class="tag">横跨两列</span>
+          </div>
+          <div class="mock">
+            <div class="mock-label">页面位置示意</div>
+            <div class="mock-grid"><i></i><i></i><i></i><i></i></div>
+            <div class="mock-grid"><i></i><i></i><i></i><i></i></div>
+            <div class="mock-bar mock-target" style="margin-bottom:8px;">资源库推荐位（12 张资源卡末尾 · 横跨两列）</div>
+            <div class="mock-line mid"></div>
+          </div>
+          <p>位于 12 张免费资源卡之后、用户看完资源准备做决策的位置，点击意图强，适合工具、课程与资料类推广。</p>
+          <ul>
+            <li>独立横幅，横跨两列，视觉不拥挤</li>
+            <li>与免费资源视觉区隔，不影响浏览</li>
+            <li>适合做「同类资源对比」式推荐</li>
+          </ul>
+          <div class="slot-meta">
+            <span class="chip">图片建议 1200×160</span>
+            <span class="chip">文案 ≤ 26 字</span>
+            <span class="chip">支持外链 / 站内页</span>
+          </div>
+        </div>
+
+        <!-- 底部横幅 -->
+        <div class="card slot" id="bottom-slot" style="--accent:#10b981; --soft:#ecfdf5;">
+          <div class="slot-head">
+            <span class="slot-ico">💼</span>
+            <h3>底部横幅位</h3>
+            <span class="tag">长期曝光</span>
+          </div>
+          <div class="mock">
+            <div class="mock-label">页面位置示意</div>
+            <div class="mock-line mid"></div>
+            <div class="mock-bar mock-target" style="margin-bottom:8px;">底部横幅广告位（页脚上方）</div>
+            <div class="mock-line short"></div>
+          </div>
+          <p>位于页脚上方的长尾位置，浏览到页面底部才会看到，适合品牌长期曝光、常驻课程入口与官网引流。</p>
+          <ul>
+            <li>整宽横幅，可放二维码 + 一句话</li>
+            <li>适合常驻入口，做长期品牌合作</li>
+            <li>价格按周期可谈</li>
+          </ul>
+          <div class="slot-meta">
+            <span class="chip">图片建议 1200×180</span>
+            <span class="chip">文案 ≤ 22 字</span>
+            <span class="chip">支持外链</span>
+          </div>
+        </div>
+
+        <!-- 侧边竖版 -->
+        <div class="card slot" id="side2-slot" style="--accent:#6366f1; --soft:#eef2ff;">
+          <div class="slot-head">
+            <span class="slot-ico">📱</span>
+            <h3>竖版推荐位</h3>
+            <span class="tag">可按需新增</span>
+          </div>
+          <div class="mock">
+            <div class="mock-label">页面位置示意</div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;">
+                <div class="mock-line mid"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-line mid"></div>
+              </div>
+              <div class="mock-bar mock-target" style="width:96px;min-height:66px;border-radius:8px;">竖版<br/>推荐位</div>
+            </div>
+          </div>
+          <p>窄幅竖版卡片，适合竖图、二维码、简短一句话，适合放「扫码进群 / 加微信领资料」这类轻量引导。</p>
+          <ul>
+            <li>窄幅竖版，视觉面积小、价格低</li>
+            <li>适合放二维码与一句 slogan</li>
+            <li><b>该位置目前未被占用</b>，可按需新增（需先确认落地页面与样式）</li>
+          </ul>
+          <div class="slot-meta">
+            <span class="chip">图片建议 400×520</span>
+            <span class="chip">文案 ≤ 14 字</span>
+            <span class="chip">支持外链</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 素材要求 + 报价 -->
+    <section class="section">
+      <h2 class="sec-title">素材要求与合作方式</h2>
+      <p class="sec-sub">素材由广告主提供，我方负责排版、上架与轮播；内容需符合广告法与雅思备考相关，无违规、诱导、绝对化用语</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>📦 素材形式</h3>
+          <p>两种形式任选其一，也可混合投放（同一位内轮播切换）。</p>
+          <ul class="list">
+            <li><b>文字卡：</b>图标 + 小标签 + 主标题（≤24 字）+ 副标题（≤30 字）+ 按钮文案，我们负责排版。</li>
+            <li><b>图片卡：</b>直接投一张图片，我们只做圆角与比例适配，图片请按上方建议尺寸出图。</li>
+            <li><b>跳转：</b>支持站外 http(s) 链接与站内页面路径。</li>
+            <li><b>合规：</b>所有广告位固定展示「广告」角标，素材中不得出现"官方""保过""提分保证"等表述。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>💰 合作方式与参考价</h3>
+          <table>
+            <thead>
+              <tr><th>位置</th><th>周期</th><th>参考价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>顶部横幅位</td><td>1 个月起</td><td><strong>¥299 / 月</strong></td></tr>
+              <tr><td>资源库推荐位</td><td>1 个月起</td><td><strong>¥199 / 月</strong></td></tr>
+              <tr><td>底部横幅位</td><td>3 个月起</td><td><strong>¥149 / 月</strong></td></tr>
+              <tr><td>竖版推荐位<small style="display:block;color:#8a93a7;font-weight:400;">需新增落地位</small></td><td>1 个月起</td><td><strong>¥99 / 月</strong></td></tr>
+              <tr><td>整站打包</td><td>1 个月起</td><td><strong>¥599 / 月</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="price-note">以上为参考价，最终按周期长度、投放位置数量与是否包段议定；长期合作可再谈折扣。所有广告位均带「广告」标识，不做夸大承诺。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 流程 -->
+    <section class="section">
+      <h2 class="sec-title">投放流程</h2>
+      <p class="sec-sub">全程线上沟通，最快当天完成上架</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h4>扫码咨询</h4><p>微信扫码，说明投放位置与周期</p></div>
+        <div class="step"><div class="step-num">2</div><h4>确认报价</h4><p>确定周期、价格与上线时间</p></div>
+        <div class="step"><div class="step-num">3</div><h4>提交素材</h4><p>发文案或图片，我方统一排版</p></div>
+        <div class="step"><div class="step-num">4</div><h4>上架投放</h4><p>写入广告位并发布上线，实时可见</p></div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <h2 class="sec-title">联系方式</h2>
+      <p class="sec-sub">微信扫码，说明「想投广告 + 位置 + 周期」，我会把报价单发你</p>
+      <div class="card contact">
+        <div class="qr-box">
+          <img src="../wechat-qr.png" alt="微信二维码" />
+          <p class="qr-tip">长按保存到相册，或微信扫一扫</p>
+        </div>
+        <div>
+          <h3>💬 加微信谈合作</h3>
+          <p>本站所有资源免费开放，广告位是唯一的商业化入口，因此位子不多、审核也快；同样因为免费站，我不会接与备考无关的品类。</p>
+          <ul class="tips">
+            <li>投放品类：备考课程、资料包、学习工具、社群、留学相关服务</li>
+            <li>结算方式：按周期结算，支持微信转账</li>
+            <li>真实访客数据：接入统计后台后可提供日活 / 来源渠道报表</li>
+            <li>需要签合同或发票，可提前说明，开票信息一并提供</li>
+          </ul>
+          <a class="btn btn-primary" href="../index.html">← 先去看看网站内容</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <h2 class="sec-title">常见问题</h2>
+      <p class="sec-sub">投放前想确认的，这里都能找到答案</p>
+      <div class="faq">
+        <details open>
+          <summary>广告会不会影响访客体验？</summary>
+          <div class="ans">不会。所有广告位都独立于免费资源区之外，卡片固定带「广告」角标，不隐藏、不伪装成资源，也不插入正文中间打断阅读。</div>
+        </details>
+        <details>
+          <summary>可以自带链接吗？</summary>
+          <div class="ans">可以。站外 http(s) 链接与站内页面路径都支持，站外链接会自动新窗口打开并带 noopener 安全属性。</div>
+        </details>
+        <details>
+          <summary>广告位数量会变吗？</summary>
+          <div class="ans">目前三个位置已上线（顶部横幅、资源库推荐位、底部横幅），竖版推荐位为可按需新增位。若后续新增页面或功能位，会优先给现有合作方续投。</div>
+        </details>
+        <details>
+          <summary>素材审核要多久？</summary>
+          <div class="ans">正常 2 小时内，当天最晚可上架。素材需与雅思备考相关、无违规诱导、无绝对化用语（如"保过""第一""官方"）。</div>
+        </details>
+        <details>
+          <summary>可以只投一周吗？</summary>
+          <div class="ans">顶部横幅与资源库推荐位最短 1 个月起；竖版位可按两周起谈。具体可议。</div>
+        </details>
+        <details>
+          <summary>本站流量情况如何？</summary>
+          <div class="ans">站点为纯静态部署，访客统计默认记录在访客本地浏览器；接入远程统计后台后，可按日提供真实访客数、来源渠道与停留时长报表，合作前可先看演示数据。</div>
+        </details>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 雅思备考网·YASIBEIKAO · 广告位招租页</p>
+    <p style="margin-top:6px;"><a href="../index.html">← 返回首页</a> · <a href="../service/index.html">备考服务</a> · <a href="../teacher/index.html">老师入驻</a></p>
+  </footer>
+
+</body>
+</html>
