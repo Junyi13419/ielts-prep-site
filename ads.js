@@ -12,6 +12,10 @@
  *   theme  — 配色主题：purple / blue / amber / green / rose
  *   icon   — 左侧图标（emoji 或任意字符）
  *   badge  — 右下角广告标识文字（合规要求，默认「广告」）
+ *
+ * 招商位：每个广告位都保留一条「招租中」占位卡（theme 为对应配色），
+ * 招商真正成交后，直接把该条替换成广告主的素材即可，位置不变。
+ * 落地页：/ad/index.html
  * ============================================================ */
 
 // —— 顶部横幅轮播（导航下方 / 搜索工具栏上方）——
@@ -43,6 +47,16 @@ const ADS_TOP = [
     href: 'vocab/index.html?sharecode=ZPAPPTY4KA',
     theme: 'blue',
   },
+  {
+    // —— 招商占位：顶部横幅位对外招租，成交后用广告主素材替换本条 ——
+    icon: '📢',
+    title: '广告位招租中 · 顶部横幅',
+    desc: '进站第一眼的首屏曝光位，适合课程、资料、社群、工具推广',
+    tag: '招商中',
+    cta: '查看合作方式',
+    href: 'ad/index.html#top-slot',
+    theme: 'rose',
+  },
 ];
 
 // —— 侧边竖版位（资源库区块右侧 / 学习中心等处）——
@@ -65,6 +79,16 @@ const ADS_SIDE = [
     href: 'teacher/index.html',
     theme: 'rose',
   },
+  {
+    // —— 招商占位：资源库推荐位（横跨两列）对外招租 ——
+    icon: '📌',
+    title: '资源库推荐位招租',
+    desc: '12 张资源卡末尾的横跨位，位置独立、点击意图明确',
+    tag: '招商中',
+    cta: '查看合作方式',
+    href: 'ad/index.html#side-slot',
+    theme: 'amber',
+  },
 ];
 
 // —— 底部横幅轮播（页脚上方）——
@@ -86,6 +110,16 @@ const ADS_BOTTOM = [
     cta: '扫码领取',
     href: 'service/index.html',
     theme: 'purple',
+  },
+  {
+    // —— 招商占位：底部横幅位长期对外招租 ——
+    icon: '💼',
+    title: '底部横幅位 · 长期合作',
+    desc: '页脚上方横幅位，适合品牌长期曝光与常驻课程入口',
+    tag: '招商中',
+    cta: '查看合作方式',
+    href: 'ad/index.html#bottom-slot',
+    theme: 'green',
   },
 ];
 
