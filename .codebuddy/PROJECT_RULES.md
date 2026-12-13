@@ -53,6 +53,17 @@
 - 前端 `script.js` 有运行时兜底：即便误插入重复 `data-res` 卡片，也自动隐藏，不影响访客。
 - 每日自动更新资源库的标准流程：全网搜索 → 逐条 `check` → 只把判定为可添加的写成新卡片追加 → `scan` 复核无重复 → 发布线上 → GitHub 同步。
 
+## 广告招商体系（2026-12-13 建立）
+
+- **配置唯一入口**：`/workspace/ads.js`。`window.ADS = { top, side, bottom }`，每个广告位一个数组，逐条 `{icon,title,desc,tag,cta,href,theme}`。改这个文件就能换广告，不用碰其他代码。
+- **渲染器**：`/workspace/adslot.js`。自动轮播（5 秒）、左右箭头、指示点、悬停暂停、触摸滑动；每张卡固定带「广告」角标（合规要求）。文字卡与图片卡（`href` 为 .png/.jpg 等图片时走图片卡）两种形式。
+- **站内 3 个广告位挂载点**（`index.html`）：`data-ad-slot="top"`（顶部横幅）、`data-ad-slot="side"`（资源库内横跨两列）、`data-ad-slot="bottom"`（页脚上方横幅）。
+- **招租占位卡**：三个广告位各保留一条「广告位招租中」占位（rose / amber / 绿色主题），CTA 指向 `ad/index.html#<位置锚点>`。广告主成交后，直接在 `ads.js` 里把该条替换成其素材即可，位置与样式不变。
+- **招商落地页**：`/workspace/ad/index.html`（自包含样式，引用 `../wechat-qr.png`）。含：位置一览（含页面位置示意图）、素材要求、报价参考表、4 步投放流程、微信二维码、6 条 FAQ。价格与周期在页面里写死，改价直接改该 HTML。
+- **入口**：页脚「广告位招租」行 + 导航「更多 ▾」下拉「广告招租」，两处都指向 `ad/index.html`。
+- **诚实性要求**：竖版推荐位目前站内未占用，页面已标注「可按需新增」；流量数据一栏写明「纯静态站统计默认本地记录，接入远程统计后台后可提供报表」，不要对外宣称虚假数据。
+- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v6`）。
+
 ## 词光 Word Atlas（2026-12-04 内置）
 
 - 位置：`/workspace/words/`，React+Vite+TS 应用，从 `Junyi13419/word-atlas` 构建而来。主站导航「词光背词」与资源库卡片均指向 `words/index.html?sharecode=ZPAPPTY4KA`。
