@@ -53,6 +53,27 @@
 - 前端 `script.js` 有运行时兜底：即便误插入重复 `data-res` 卡片，也自动隐藏，不影响访客。
 - 每日自动更新资源库的标准流程：全网搜索 → 逐条 `check` → 只把判定为可添加的写成新卡片追加 → `scan` 复核无重复 → 发布线上 → GitHub 同步。
 
+## Spacefast 部署（2026-12-21 新增，与 workbuddy 线上并行存在）
+
+- **平台**：Spacefast（Automattic 出品的站点/应用托管平台），控制台 `https://my.spacefast.com/`。
+- **本项目 Space**：`spc_f36ceb38d41c45c7a6a11d1d4d90a6fd`，slug `atomic-falcon`，live URL `https://atomic-falcon.space.fast/`；归属团队 `SHENJI`（team id `ErpetGGVrcimqcA2Acq5RqOwn8xWBFg4`）。关联信息存在 `/workspace/.spacefast/space.json`（已 gitignore，不进仓库、不上传）。
+- **账号 API key**：用户提供的 `sfa_` 开头条目（存于用户本地，不写入仓库）。
+- **发布命令（大文件）**：
+  ```bash
+  cd /workspace && zip -q -r /tmp/ielts-site.zip . -x ".git/*" ".codebuddy/*" ".spacefast/*" "*.zip"
+  curl -s -H "x-spacefast-client: agent/direct-api" -H "Authorization: Bearer $SF_KEY" \
+    --form-string "spaceId=spc_f36ceb38d41c45c7a6a11d1d4d90a6fd" \
+    --form-string "teamId=ErpetGGVrcimqcA2Acq5RqOwn8xWBFg4" \
+    -F "archive=@/tmp/ielts-site.zip" https://api.spacefast.com/v1/publish
+  ```
+  新建 Space 时去掉 `spaceId`、保留 `teamId`。**更新已有 Space 必须带 `spaceId`，不要重跑首发流程。**
+- **重要约束**：
+  - 站点源文件约 550MB（其中 `practice/vocabulary/audio` 单词音频 480MB），zip 后约 462MB，沙箱上行约 1MB/s → 单次上传需 8-10 分钟，必须后台执行。
+  - 归档压缩比上限 100x，超过会报 `publish_archive_compression_ratio_exceeded`（全是零字节的测试文件会踩）。
+  - 新 Space 默认 **Private（需登录团队才能看）**，如需公开访问需在控制台改可见性或创建 Share Link。
+  - 团队已有两个 Space 不可覆盖：`rare-prairie`（神机主站 shenji134.cc.cd）、`space-xqtnds3jd`（AI 资源库 ai-2027.de5.net）。
+- **跨域迁移约束**：站内所有第三方入口已改为相对路径（`practice/`、`awesome/`、`practice-atlas/`），整站搬到任何域名都能自洽；**不要再写死 `a775025d3fb18ebee.app.workbuddy.host`**，否则换域名后会跳回旧站。
+
 ## 广告招商体系（2026-12-13 建立）
 
 - **配置唯一入口**：`/workspace/ads.js`。`window.ADS = { top, side, bottom }`，每个广告位一个数组，逐条 `{icon,title,desc,tag,cta,href,theme}`。改这个文件就能换广告，不用碰其他代码。
