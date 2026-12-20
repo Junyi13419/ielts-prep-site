@@ -94,10 +94,58 @@
     5. 最后 `POST data.links.finalize` 才会把新版本切到 live。
   - 关键点：**中文路径用 JSON manifest 传是安全的**（`practice/vocabulary/audio/01_自然地理/*.mp3` 正常）；用 Info-ZIP 打 zip 会被转义成 `#U7761#U7740` 导致 `invalid_file_path` 422。
   - 客户端上传用 24 线程并发可把上行利用率拉满。
+  - ⚠️ **必须带 `"publishMode": "snapshot"`**（2026-12-21 踩坑）：snapshot = 把 files 视为完整清单，未列出的路径自动移除。加了 snapshot 后复用率依然很高（实测 upload 17 / reused 4760）。**不加就是 additive 增量叠加，删掉的文件会残留在线上**。同时**不要带 `deletePaths`**，它会强制全量重传（upload 4777 / reused 0）。
 - **访问控制**：Spacefast 用 grant 模型控制可见性，默认只有 `team` grant（匿名 403）。开公网访问：向 `POST /v1/spaces/{spaceId}/grants` 提交
   `{"name":"Public visitor","audience":{"kind":"public"},"capabilities":["page.view"],"resources":{"include":["/**"],"exclude":[]},"target":{"kind":"live"}}`。
 - **查看/修改 Space**：`GET/PATCH /v1/spaces/{spaceId}`（可改 title、description）、`GET /v1/spaces/{spaceId}/grants`、`GET /v1/spaces/{spaceId}/access`。
 - **团队已有 Space（勿覆盖）**：`spc_2febc8ab...` 神机主站 shenji134.cc.cd、`spc_b84f3630...` AI 资源库 ai-2027.de5.net；雅思备考网为 `spc_f36ceb38d41c45c7a6a11d1d4d90a6fd`（slug `atomic-falcon`）。
+
+## 运营工具箱（2026-12-21 改为密文解锁）
+
+**背景**：原「运营工具箱」（30 天小红书引流文案 + 微信成交话术）是站主内部运营资料，原先挂在 `service/index.html` 上公开可见，且 `/xhs/`、`/wechat/` 两个明文页面任何人敲 URL 就能读。静态站无服务端权限，只藏按钮挡不住人，必须让内容本身拿不到。
+
+**当前架构（入口隐蔽 + 内容加密）**：
+
+- **明文与口令不在站点内**：放在沙箱私有目录
+  `/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d76-f409b0208000/private/`
+  （`xhs-src.html`、`wechat-src.html`、`pass.txt`）。**绝不能放回 `/workspace`**，原因见下方「workbuddy 是实时服务」一节。
+- **密文产物**：`toolbox/secret.bin`（AES-256-GCM，密钥 = PBKDF2-SHA256(口令, salt, 200000 轮)），线上只有它，无任何明文。
+- **解密脚本**：`.codebuddy/scripts/encrypt_toolbox.py`（口令从私有目录 `pass.txt` 读，或用环境变量 `TOOLBOX_PASS`）。改完文案后重新运行它刷新密文。
+- **入口**：
+  - `service/index.html` 的工具箱区块 **默认 `hidden`**，只有 URL 带 `#toolbox` 才显示，输入正确口令才显示两个链接。
+  - `toolbox/index.html` 是解密页（浏览器 WebCrypto 解密），两个 tab 分别渲染小红书文案 / 微信话术，保留原「一键复制」功能；口令存 sessionStorage，同标签页免重输，关掉即失效。
+- **防爬**：`robots.txt` 已 `Disallow: /toolbox/`、`Disallow: /_private/`、`Disallow: /.toolbox/`；工具箱页与密文均**不进 sw.js 缓存**（`sw.js` 里显式 `return` 跳过 `/toolbox/`）。
+
+**已验证的外部攻击面**（两个平台都测过）：
+
+**站主使用方式**：
+- 解锁：打开 `https://ys134.bbroot.com/toolbox/`，输口令即可看到两个 tab（小红书文案 / 微信话术），每条文案仍可「一键复制」。
+- 备选入口：`https://ys134.bbroot.com/service/#toolbox`（区块默认隐藏，带这个锚点才出现解锁框）。
+- 改文案：编辑私有目录里的 `xhs-src.html` / `wechat-src.html`，然后跑
+  `python3 .codebuddy/scripts/encrypt_toolbox.py` 刷新密文，再走 Spacefast 的 snapshot 发布流程。
+- 换口令：改私有目录 `pass.txt` 后重跑加密脚本即可（旧密文随即失效）。
+- **口令丢了**：改 `pass.txt` 重新加密即可恢复（口令不参与版本管理，丢了不影响仓库）。
+
+| 路径 | 结果 |
+|---|---|
+| `/xhs/`、`/xhs/index.html` | 404 |
+| `/wechat/`、`/wechat/index.html` | 404 |
+| `/_private/xhs-src.html` | 404 |
+| `/.toolbox/pass.txt` | 403 / 404 |
+| `/toolbox/secret.bin` | 200 但只有密文，无明文 |
+| `service` 页工具箱区块 | `hidden`，占位高度 0 |
+
+**踩坑记录（两条平台特性差异，很重要）**：
+
+1. **Spacefast 是「上传快照」**：新版本不会自动删掉旧版本里的文件，必须显式声明删除。
+   - ✅ `publishMode: "snapshot"` = 把 `files` 当作完整清单，未列出的路径自动移除（复用率仍高，实测 upload 17 / reused 4760）。
+   - ❌ 带 `deletePaths` 会**强制全量重传**（upload 4777 / reused 0），因为服务端要重建整个文件树。别用。
+   - 之前靠 `publishMode: additive` 增量发布，导致 `xhs/`、`wechat/` 在线上残留（实测 `/xhs/` 仍返回 200 明文）。**改完文件清单务必用 snapshot。**
+2. **workbuddy 是「实时静态服务」**：`python3 -m http.server --directory /workspace`，**整个目录树都被直接服务**，没有目录黑名单，`.` 开头的目录也一样。所以：
+   - 站点内任何文件外人只要有 sharecode 就能读到（实测 `/_private/xhs-src.html?sharecode=...` 返回 200 明文）。
+   - 把目录临时移走再移回，线上会立刻跟着变（说明是实时读取，不是快照）。
+   - **结论：敏感文件必须放在 `/workspace` 之外。** `.gitignore` 只能防入库，防不了被 HTTP 服务。
+3. **GitHub 仓库是 public**：明文进过历史，就必须 `git filter-branch --index-filter 'git rm -r --cached --ignore-unmatch xhs wechat' --prune-empty -- --all`，然后删 `refs/original/*` 备份引用 + `reflog expire --expire=now --all` + `git gc --prune=now --aggressive`，最后 `--force` 推送。已执行并核验远端 48 个提交历史全部无残留。
 
 ## 广告招商体系（2026-12-13 建立）
 
@@ -108,7 +156,7 @@
 - **招商落地页**：`/workspace/ad/index.html`（自包含样式，引用 `../wechat-qr.png`）。含：位置一览（含页面位置示意图）、素材要求、报价参考表、4 步投放流程、微信二维码、6 条 FAQ。价格与周期在页面里写死，改价直接改该 HTML。
 - **入口**：页脚「广告位招租」行 + 导航「更多 ▾」下拉「广告招租」，两处都指向 `ad/index.html`。
 - **诚实性要求**：竖版推荐位目前站内未占用，页面已标注「可按需新增」；流量数据一栏写明「纯静态站统计默认本地记录，接入远程统计后台后可提供报表」，不要对外宣称虚假数据。
-- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v6`）。
+- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v8`）。
 
 ## 词光 Word Atlas（2026-12-04 内置）
 
@@ -116,5 +164,5 @@
 - **体积优化关键**：原仓库约 650MB（7298 插画 + 22905 音频无法搬运）。本站只托管应用代码 + 词库 JSON（index.json + 73 个 entries 分片，7MB）+ sfx 音效（24 个）+ brand 图片，共约 15MB；**插画与单词音频走官方 CDN `https://0xlei.tech/words/atlas/`**（用 `<img>/<audio>` 标签加载，不受 CORS 限制；官方 CDN 无 CORS 头，故词库 JSON 和 sfx 的 `fetch()` 必须本地托管）。
 - **源码与改造**：临时源码在 `/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d76-f409b0208000/wa-src/`（稀疏克隆 + 从官方 CDN 拉取媒体清单外的 JSON/sfx/brand）。改造点：`src/atlas/data.ts` 的 img/audio 改用 `mediaUrl()` 指向 CDN；`config.ts`/`App.tsx`/`About.tsx`/`index.html` 去除 GitHub/开源字样，保留 CC BY 4.0 署名"Word Atlas contributors（词光）"；加 `.topbar-back` 返回主站入口。重新构建命令：`ATLAS_BASE=/words/ npm run build`，产物 `dist/` 拷到 `/workspace/words/`。
 - 主站 `sw.js` 已排除 `/words/` 路径，词光应用自带缓存策略，主站不介入。
-- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v2`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
+- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v8`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
 - 授权合规：代码 MIT，词库文本/插画/录音 CC BY 4.0（须署名，已在关于页保留），不可声称官方词表或承诺提分。
