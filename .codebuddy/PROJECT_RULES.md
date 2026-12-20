@@ -166,3 +166,13 @@
 - 主站 `sw.js` 已排除 `/words/` 路径，词光应用自带缓存策略，主站不介入。
 - **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v8`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
 - 授权合规：代码 MIT，词库文本/插画/录音 CC BY 4.0（须署名，已在关于页保留），不可声称官方词表或承诺提分。
+
+## 验收基线（2026-12-21 全站复检）
+
+复检范围：正式站 `https://ys134.bbroot.com/` + 备用镜像 `https://a775025d3fb18ebee.app.workbuddy.host/?sharecode=ZPAPPTY4KA`。
+
+- **敏感路由**：两个站点上 `/xhs/`、`/wechat/`、`/_private/xhs-src.html` 均返回 **404**；`/toolbox/secret.bin` 返回 200 且为 AES-GCM 密文（SHA-256 三端一致：`6a230874ba7ee9b61ebee79a8556814d48e3b517be7372122d0cd02c6482805d`）。
+- **GitHub 历史**：遍历 master 全部 **49 个提交**的 tree，`xhs/`、`wechat/`、`_private/`、`pass.txt`、`*-src.html` 命中数为 **0**。
+- **工具箱端到端**（真实浏览器）：`service/index.html` 不带 hash → 区块 `hidden` 且不可见；带 `#toolbox` → 区块显示但链接区仍隐藏；错误口令 → 提示「口令不正确」且链接不出现；正确口令 → 链接显示。`toolbox/index.html` 正确口令渲染 **46 张卡片 / 46 个复制按钮**（小红书 30 + 微信 16），复制按钮点击后文案变「✓ 已复制」，全流程 0 JS 错误。
+- **全站巡检**：首页 / 学习中心 / 词光 / 词汇库 / 练习 / 练习地图 / 老师中心 / 下载 / 广告位 / 服务页 / Awesome / 工具箱 共 12 个页面 **0 JS 错误**，仅 1 条 4xx（见下）。
+- **已知无害 404（勿误判为发布故障）**：`/practice-atlas/assets/generated/listening-exams/manifest.js`。该文件在上游 `Junyi13419/word-atlas` 仓库 HEAD 中根本不存在（`git ls-tree` 中 listening 相关文件数为 0），在上游被列为 `optionalResources`，缺失时 lazy loader 走降级分支。实测阅读题库（P1 74 篇 / P2 78 篇 / P3 87 篇）全部正常渲染，`listening-practice-unified.html` 本身返回 200。
