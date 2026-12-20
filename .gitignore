@@ -10,3 +10,6 @@ __pycache__/
 .cache/
 
 # 注意：practice/ 与 practice-atlas/ 第三方资源按要求保留在仓库内
+
+# Spacefast 状态文件（含 space id，不入仓库/不上传）
+.spacefast/
