@@ -73,6 +73,21 @@
   - 新 Space 默认 **Private（需登录团队才能看）**，如需公开访问需在控制台改可见性或创建 Share Link。
   - 团队已有两个 Space 不可覆盖：`rare-prairie`（神机主站 shenji134.cc.cd）、`space-xqtnds3jd`（AI 资源库 ai-2027.de5.net）。
 - **跨域迁移约束**：站内所有第三方入口已改为相对路径（`practice/`、`awesome/`、`practice-atlas/`），整站搬到任何域名都能自洽；**不要再写死 `a775025d3fb18ebee.app.workbuddy.host`**，否则换域名后会跳回旧站。
+- **大文件发布的正确姿势（2026-12-21 踩坑总结）**：
+  - ❌ `-F archive=@site.zip`（462MB）→ 上传 20 分钟后被边缘网关按空闲超时切断，返回 `SITE_UNAVAILABLE`。
+  - ❌ `git push https://t:<key>@git.spacefast.com/<slug>.git` → 服务端 502（大 pack 接收失败）。
+  - ✅ **manifest 签名上传**（推荐）：
+    1. 遍历站点文件，生成 `[{path,size,contentType,sha256}]`（4778 个文件 / manifest 约 0.95MB）；
+    2. `POST /v1/publish`，body `{"files":[...],"spaceId":"...","teamId":"..."}`，带 `Authorization: Bearer <API key>` 与 `x-spacefast-client: agent/direct-api`；
+    3. 响应 `data.upload.targets[]`（单次最多 2000 个）与 `data.next.url`（upload 阶段即 refresh 端点）；逐个按 `target.method/url/headers` PUT 字节；
+    4. 传完后 `POST data.next.url` 拿下一批，循环直到 `targets` 为空；
+    5. 最后 `POST data.links.finalize` 才会把新版本切到 live。
+  - 关键点：**中文路径用 JSON manifest 传是安全的**（`practice/vocabulary/audio/01_自然地理/*.mp3` 正常）；用 Info-ZIP 打 zip 会被转义成 `#U7761#U7740` 导致 `invalid_file_path` 422。
+  - 客户端上传用 24 线程并发可把上行利用率拉满。
+- **访问控制**：Spacefast 用 grant 模型控制可见性，默认只有 `team` grant（匿名 403）。开公网访问：向 `POST /v1/spaces/{spaceId}/grants` 提交
+  `{"name":"Public visitor","audience":{"kind":"public"},"capabilities":["page.view"],"resources":{"include":["/**"],"exclude":[]},"target":{"kind":"live"}}`。
+- **查看/修改 Space**：`GET/PATCH /v1/spaces/{spaceId}`（可改 title、description）、`GET /v1/spaces/{spaceId}/grants`、`GET /v1/spaces/{spaceId}/access`。
+- **团队已有 Space（勿覆盖）**：`spc_2febc8ab...` 神机主站 shenji134.cc.cd、`spc_b84f3630...` AI 资源库 ai-2027.de5.net；雅思备考网为 `spc_f36ceb38d41c45c7a6a11d1d4d90a6fd`（slug `atomic-falcon`）。
 
 ## 广告招商体系（2026-12-13 建立）
 
