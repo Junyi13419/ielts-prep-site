@@ -13,3 +13,7 @@ __pycache__/
 
 # Spacefast 状态文件（含 space id，不入仓库/不上传）
 .spacefast/
+
+# 运营工具箱：明文与口令已移出站点根目录（沙箱 private/ 目录），此处仅作兜底
+_private/
+.toolbox/

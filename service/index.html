@@ -91,11 +91,17 @@
     .bottom-cta p { font-size: 15px; opacity: .92; margin-bottom: 22px; }
     .bottom-cta .btn { background: #fff; color: var(--primary); }
 
-    /* 运营工具箱（内部入口，低调展示） */
+    /* 运营工具箱（内部入口，默认隐藏，需口令解锁） */
     .toolbox { margin: 0 0 40px; border: 1px dashed var(--line); border-radius: 16px; padding: 20px 24px; background: rgba(138,147,167,.05); }
+    .toolbox[hidden] { display: none !important; }
     .toolbox-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink-muted); letter-spacing: .5px; }
     .toolbox-head .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
     .toolbox-note { font-size: 11.5px; color: var(--ink-muted); font-weight: 400; margin-left: auto; }
+    .toolbox-unlock { display: flex; gap: 10px; margin-top: 14px; }
+    .toolbox-unlock input { flex: 1; padding: 10px 13px; border: 1px solid var(--line); border-radius: 11px; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; background: #fff; color: var(--ink); }
+    .toolbox-unlock input:focus { outline: none; border-color: var(--primary); }
+    .toolbox-unlock button { padding: 10px 20px; border: none; border-radius: 11px; cursor: pointer; white-space: nowrap; }
+    .toolbox-err { color: #dc2626; font-size: 12.5px; margin-top: 10px; min-height: 17px; }
     .toolbox-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .toolbox-link { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 650; transition: border-color .2s, color .2s; }
     .toolbox-link:hover { border-color: var(--primary); color: var(--primary); }
@@ -261,19 +267,24 @@
       <button class="btn btn-primary js-qr" type="button">扫码领取 →</button>
     </section>
 
-    <!-- 运营工具箱：仅站主自用，非对外服务 -->
-    <section class="toolbox">
+    <!-- 运营工具箱入口：默认完全隐藏，需口令解锁；内容为密文，外人无法读取 -->
+    <section class="toolbox" id="toolbox" hidden>
       <div class="toolbox-head">
         <span class="dot"></span>运营工具箱
-        <span class="toolbox-note">站主自用 · 对外服务请忽略</span>
+        <span class="toolbox-note">站主自用 · 需口令解锁</span>
       </div>
-      <div class="toolbox-links">
-        <a class="toolbox-link" href="../xhs/index.html">
+      <div class="toolbox-unlock">
+        <input type="password" id="toolboxPass" placeholder="输入口令" autocomplete="off" spellcheck="false" aria-label="工具箱口令">
+        <button type="button" id="toolboxGo" class="btn btn-primary">解锁</button>
+      </div>
+      <div class="toolbox-err" id="toolboxErr"></div>
+      <div class="toolbox-links" id="toolboxLinks" hidden>
+        <a class="toolbox-link" href="../toolbox/index.html" target="_blank" rel="noopener">
           <span class="ti">📕</span>
           <span>30 天小红书引流文案</span>
           <span class="ta">→</span>
         </a>
-        <a class="toolbox-link" href="../wechat/index.html">
+        <a class="toolbox-link" href="../toolbox/index.html" target="_blank" rel="noopener">
           <span class="ti">💬</span>
           <span>微信成交话术模板</span>
           <span class="ta">→</span>
@@ -312,6 +323,73 @@
       document.getElementById('modalClose').addEventListener('click', close);
       overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
     })();
+
+    /* 运营工具箱：默认整块隐藏（外人看不到任何痕迹）。
+       触发方式：URL 带 #toolbox 才显示区块，再输入正确口令才显示链接。
+       区块内容本身在 toolbox/secret.bin 里是 AES-GCM 密文，外人无口令也读不到。 */
+    (function () {
+      const box = document.getElementById('toolbox');
+      if (!box) return;
+      const passEl = document.getElementById('toolboxPass');
+      const goBtn = document.getElementById('toolboxGo');
+      const errEl = document.getElementById('toolboxErr');
+      const links = document.getElementById('toolboxLinks');
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64), arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      function deriveKey(pass, salt, rounds) {
+        return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
+          .then(function (base) {
+            return crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: salt, iterations: rounds, hash: 'SHA-256' },
+              base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+          });
+      }
+
+      function attempt() {
+        const pass = passEl.value.trim();
+        if (!pass) { errEl.textContent = '请输入口令'; return; }
+        errEl.textContent = '校验中…';
+        goBtn.disabled = true;
+        fetch('../toolbox/secret.bin', { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (meta) {
+            return deriveKey(pass, b64ToBytes(meta.salt), meta.rounds).then(function (key) {
+              return crypto.subtle.decrypt(
+                { name: 'AES-GCM', iv: b64ToBytes(meta.nonce), additionalData: new TextEncoder().encode('ielts-toolbox-v1') },
+                key, b64ToBytes(meta.data));
+            });
+          })
+          .then(function () {
+            errEl.textContent = '';
+            links.hidden = false;
+            try { sessionStorage.setItem('ielts_toolbox_pass', pass); } catch (e) {}
+          })
+          .catch(function () {
+            errEl.textContent = '口令不正确';
+            links.hidden = true;
+            passEl.select();
+          })
+          .finally(function () { goBtn.disabled = false; });
+      }
+
+      goBtn.addEventListener('click', attempt);
+      passEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+
+      // 仅当 URL 带 #toolbox 时才把区块显示出来
+      if (location.hash === '#toolbox') {
+        box.hidden = false;
+        try {
+          const saved = sessionStorage.getItem('ielts_toolbox_pass');
+          if (saved) { passEl.value = saved; attempt(); }
+        } catch (e) {}
+      }
+    })();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function(){}); });
     }

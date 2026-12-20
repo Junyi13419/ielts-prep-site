@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>运营工具箱 · 雅思备考网</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .tb-wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
+  .tb-lock { max-width: 420px; margin: 60px auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 34px 30px; box-shadow: 0 18px 50px -28px rgba(16,22,43,.3); }
+  .tb-lock h1 { font-size: 21px; margin: 0 0 8px; }
+  .tb-lock p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; margin: 0 0 20px; }
+  .tb-lock input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; background: #fbfcfe; color: var(--ink); }
+  .tb-lock input:focus { outline: none; border-color: var(--primary); }
+  .tb-lock button { width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 11px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .tb-lock button:hover { opacity: .9; }
+  .tb-err { color: #dc2626; font-size: 13px; margin-top: 12px; min-height: 18px; }
+  .tb-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .tb-tab { padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-soft); font-size: 14px; font-weight: 650; cursor: pointer; }
+  .tb-tab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .tb-body { display: none; }
+  .tb-body.on { display: block; }
+  .tb-exit { position: fixed; right: 20px; bottom: 20px; z-index: 60; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-muted); font-size: 13px; cursor: pointer; box-shadow: 0 8px 24px -12px rgba(16,22,43,.4); }
+  .tb-content { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; }
+  .tb-content .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; background: #fff; }
+  .tb-content .card h2 { font-size: 16px; margin: 0 0 10px; }
+  .tb-content .card h3 { font-size: 15px; margin: 0 0 8px; }
+  .tb-content .body { font-size: 14px; line-height: 1.85; color: var(--ink-soft); white-space: pre-wrap; }
+  .tb-content .tags { font-size: 13px; color: var(--ink-muted); margin-top: 10px; }
+  .tb-content .name { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .tb-content .copy { margin-top: 12px; padding: 8px 16px; border: 1px solid var(--primary); border-radius: 9px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 650; cursor: pointer; }
+  .tb-content .copy.done { background: #16a34a; border-color: #16a34a; }
+  .tb-content a { color: var(--primary); }
+  .tb-content h2 { font-size: 19px; }
+  @media (max-width: 700px) { .tb-wrap { padding: 24px 16px 70px; } .tb-content { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+<div class="tb-wrap">
+  <!-- 锁定态：只有输入正确口令才渲染内容 -->
+  <div class="tb-lock" id="lock">
+    <h1>运营工具箱</h1>
+    <p>内部运营资料，仅站主使用。请输入口令解锁。</p>
+    <input type="password" id="pass" placeholder="口令" autocomplete="off" spellcheck="false">
+    <button type="button" id="go">解锁</button>
+    <div class="tb-err" id="err"></div>
+  </div>
+
+  <!-- 解锁后内容区 -->
+  <div id="unlocked" style="display:none">
+    <div class="tb-tabs">
+      <button class="tb-tab on" data-tab="xhs" type="button">30 天小红书引流文案</button>
+      <button class="tb-tab" data-tab="wechat" type="button">微信成交话术模板</button>
+    </div>
+    <div class="tb-body on" id="tab-xhs"><div class="tb-content"></div></div>
+    <div class="tb-body" id="tab-wechat"><div class="tb-content"></div></div>
+  </div>
+</div>
+
+<button class="tb-exit" id="exit" type="button" style="display:none">锁定并隐藏</button>
+
+<script>
+(function () {
+  var lock = document.getElementById('lock');
+  var passEl = document.getElementById('pass');
+  var errEl = document.getElementById('err');
+  var goBtn = document.getElementById('go');
+  var unlocked = document.getElementById('unlocked');
+  var exitBtn = document.getElementById('exit');
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function deriveKey(pass, salt, rounds) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: rounds, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+      });
+  }
+
+  function unlock(pass) {
+    return fetch('secret.bin', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (meta) {
+        var salt = b64ToBytes(meta.salt);
+        var nonce = b64ToBytes(meta.nonce);
+        var data = b64ToBytes(meta.data);
+        return deriveKey(pass, salt, meta.rounds).then(function (key) {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce, additionalData: new TextEncoder().encode('ielts-toolbox-v1') }, key, data);
+        }).then(function (buf) {
+          return JSON.parse(new TextDecoder().decode(buf));
+        });
+      });
+  }
+
+  function render(docs) {
+    Object.keys(docs).forEach(function (k) {
+      var box = document.querySelector('#tab-' + k + ' .tb-content');
+      if (box) box.innerHTML = docs[k];
+    });
+    bindCopy();
+    lock.style.display = 'none';
+    unlocked.style.display = 'block';
+    exitBtn.style.display = 'block';
+  }
+
+  // 复制按钮（与原页一致：一键复制标题+正文+标签）
+  function bindCopy() {
+    document.querySelectorAll('.tb-content .copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.card');
+        if (!card) return;
+        var h2 = card.querySelector('h2');
+        var nameEl = card.querySelector('.name');
+        var title = h2 ? h2.innerText.replace(/^标题：/, '') : (nameEl ? nameEl.innerText : '');
+        var bodyText = (card.querySelector('.body') || {}).innerText || '';
+        var tagsEl = card.querySelector('.tags');
+        var text = nameEl
+          ? '【' + nameEl.innerText + '】\n\n' + bodyText
+          : title + '\n\n' + bodyText + (tagsEl ? '\n\n' + tagsEl.innerText : '');
+        function done() {
+          btn.textContent = '✓ 已复制'; btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '一键复制'; btn.classList.remove('done'); }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+        } else { fallback(text, done); }
+      });
+    });
+  }
+  function fallback(text, done) {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function attempt() {
+    var pass = passEl.value.trim();
+    if (!pass) { errEl.textContent = '请输入口令'; return; }
+    errEl.textContent = '解密中…';
+    goBtn.disabled = true;
+    unlock(pass)
+      .then(function (docs) {
+        render(docs);
+        try { sessionStorage.setItem('ielts_toolbox_pass', pass); } catch (e) {}
+      })
+      .catch(function () {
+        errEl.textContent = '口令不正确';
+        passEl.select();
+      })
+      .finally(function () { goBtn.disabled = false; });
+  }
+
+  goBtn.addEventListener('click', attempt);
+  passEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+
+  document.querySelectorAll('.tb-tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tb-tab').forEach(function (x) { x.classList.remove('on'); });
+      document.querySelectorAll('.tb-body').forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      var body = document.getElementById('tab-' + t.dataset.tab);
+      if (body) body.classList.add('on');
+    });
+  });
+
+  exitBtn.addEventListener('click', function () {
+    unlocked.style.display = 'none';
+    exitBtn.style.display = 'none';
+    lock.style.display = 'block';
+    passEl.value = '';
+    errEl.textContent = '';
+    try { sessionStorage.removeItem('ielts_toolbox_pass'); } catch (e) {}
+  });
+
+  // 同会话内免输入（仅存在 sessionStorage，关掉标签页即失效）
+  try {
+    var saved = sessionStorage.getItem('ielts_toolbox_pass');
+    if (saved) { passEl.value = saved; attempt(); }
+  } catch (e) {}
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>
