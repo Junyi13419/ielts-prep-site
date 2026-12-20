@@ -9,7 +9,8 @@
    node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace --language static
    ```
    返回 `verified: true` 即成功。公网地址：
-   `https://a775025d3fb18ebee.app.workbuddy.host/?sharecode=ZPAPPTY4KA`
+   - **正式域名（首选）**：`https://ys134.bbroot.com/`（DNSHE 托管，已绑定为 Spacefast primary 域名）
+   - 备用镜像：`https://a775025d3fb18ebee.app.workbuddy.host/?sharecode=ZPAPPTY4KA`
 
 2. **同步 GitHub**：推送到 `Junyi13419/ielts-prep-site`（master 分支）
    - 连接器 App token 无写权限，**必须用 PAT**（`ghp_` 开头，有 repo 权限）。用户已授权全程自动同步，无需每次询问。
@@ -73,6 +74,15 @@
   - 新 Space 默认 **Private（需登录团队才能看）**，如需公开访问需在控制台改可见性或创建 Share Link。
   - 团队已有两个 Space 不可覆盖：`rare-prairie`（神机主站 shenji134.cc.cd）、`space-xqtnds3jd`（AI 资源库 ai-2027.de5.net）。
 - **跨域迁移约束**：站内所有第三方入口已改为相对路径（`practice/`、`awesome/`、`practice-atlas/`），整站搬到任何域名都能自洽；**不要再写死 `a775025d3fb18ebee.app.workbuddy.host`**，否则换域名后会跳回旧站。
+- **正式域名（2026-12-21 切换）**：`https://ys134.bbroot.com/` 已设为该 Space 的 **primary 域名**，即 Spacefast 的 `liveUrl`；平台默认子域名 `atomic-falcon.space.fast` 仍可访问。
+  - 域名托管在 DNSHE（`https://my.dnshe.com/`，账号 `JY744556604`），DNS 记录为两条 A：Name `@`、Type `A`、TTL `600` → `192.0.79.159` 与 `192.0.79.175`（Spacefast 分配的 routing IP，不同 Space 的 IP 不同，**换域名时以 Spacefast API 返回的 `requiredRecords` 为准，不要照抄**）。
+  - Spacefast 侧绑定流程（三步，API 可全自动化）：
+    1. `POST /v1/spaces/{spaceId}/domains`，body `{"name":"<域名>"}` → 返回 domain id 与 `requiredRecords`；
+    2. 到 DNSHE 面板为该域名加 A 记录（也可在 DNSHE 加完后调 `POST /v1/domains/{domainId}/verify` 立即校验）；
+    3. `PATCH /v1/domains/{domainId}`，body `{"primary":true,"spaceId":"<spaceId>"}` → 成为 liveUrl。
+  - ⚠️ `PATCH /v1/domains/{id}` **必须同时带 `spaceId`**，否则 422；只带 `primary` 或 `role`/`isPrimary`/`serveAsPrimary` 都是 422。
+  - 校验端点不是 `/domains/check`（405/404），而是 `POST /v1/domains/{domainId}/verify`。
+  - Spacefast 会把 `/xxx/index.html` 规范化重定向到 `/xxx/`（308，**保留 query**），属正常行为，不是故障。
 - **大文件发布的正确姿势（2026-12-21 踩坑总结）**：
   - ❌ `-F archive=@site.zip`（462MB）→ 上传 20 分钟后被边缘网关按空闲超时切断，返回 `SITE_UNAVAILABLE`。
   - ❌ `git push https://t:<key>@git.spacefast.com/<slug>.git` → 服务端 502（大 pack 接收失败）。
