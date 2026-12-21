@@ -156,7 +156,7 @@
 - **招商落地页**：`/workspace/ad/index.html`（自包含样式，引用 `../wechat-qr.png`）。含：位置一览（含页面位置示意图）、素材要求、报价参考表、4 步投放流程、微信二维码、6 条 FAQ。价格与周期在页面里写死，改价直接改该 HTML。
 - **入口**：页脚「广告位招租」行 + 导航「更多 ▾」下拉「广告招租」，两处都指向 `ad/index.html`。
 - **诚实性要求**：竖版推荐位目前站内未占用，页面已标注「可按需新增」；流量数据一栏写明「纯静态站统计默认本地记录，接入远程统计后台后可提供报表」，不要对外宣称虚假数据。
-- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v8`）。
+- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v9`）。
 
 ## 词光 Word Atlas（2026-12-04 内置）
 
@@ -164,7 +164,7 @@
 - **体积优化关键**：原仓库约 650MB（7298 插画 + 22905 音频无法搬运）。本站只托管应用代码 + 词库 JSON（index.json + 73 个 entries 分片，7MB）+ sfx 音效（24 个）+ brand 图片，共约 15MB；**插画与单词音频走官方 CDN `https://0xlei.tech/words/atlas/`**（用 `<img>/<audio>` 标签加载，不受 CORS 限制；官方 CDN 无 CORS 头，故词库 JSON 和 sfx 的 `fetch()` 必须本地托管）。
 - **源码与改造**：临时源码在 `/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d76-f409b0208000/wa-src/`（稀疏克隆 + 从官方 CDN 拉取媒体清单外的 JSON/sfx/brand）。改造点：`src/atlas/data.ts` 的 img/audio 改用 `mediaUrl()` 指向 CDN；`config.ts`/`App.tsx`/`About.tsx`/`index.html` 去除 GitHub/开源字样，保留 CC BY 4.0 署名"Word Atlas contributors（词光）"；加 `.topbar-back` 返回主站入口。重新构建命令：`ATLAS_BASE=/words/ npm run build`，产物 `dist/` 拷到 `/workspace/words/`。
 - 主站 `sw.js` 已排除 `/words/` 路径，词光应用自带缓存策略，主站不介入。
-- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v8`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
+- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v9`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
 - 授权合规：代码 MIT，词库文本/插画/录音 CC BY 4.0（须署名，已在关于页保留），不可声称官方词表或承诺提分。
 
 ## 验收基线（2026-12-21 全站复检）
@@ -176,3 +176,11 @@
 - **工具箱端到端**（真实浏览器）：`service/index.html` 不带 hash → 区块 `hidden` 且不可见；带 `#toolbox` → 区块显示但链接区仍隐藏；错误口令 → 提示「口令不正确」且链接不出现；正确口令 → 链接显示。`toolbox/index.html` 正确口令渲染 **46 张卡片 / 46 个复制按钮**（小红书 30 + 微信 16），复制按钮点击后文案变「✓ 已复制」，全流程 0 JS 错误。
 - **全站巡检**：首页 / 学习中心 / 词光 / 词汇库 / 练习 / 练习地图 / 老师中心 / 下载 / 广告位 / 服务页 / Awesome / 工具箱 共 12 个页面 **0 JS 错误**，仅 1 条 4xx（见下）。
 - **已知无害 404（勿误判为发布故障）**：`/practice-atlas/assets/generated/listening-exams/manifest.js`。该文件在上游 `Junyi13419/word-atlas` 仓库 HEAD 中根本不存在（`git ls-tree` 中 listening 相关文件数为 0），在上游被列为 `optionalResources`，缺失时 lazy loader 走降级分支。实测阅读题库（P1 74 篇 / P2 78 篇 / P3 87 篇）全部正常渲染，`listening-practice-unified.html` 本身返回 200。
+
+## 自有推广位 · DNSHE（2026-12-21 上架）
+
+- **位置**：底部横幅位（`ads.js` → `ADS_BOTTOM`），**不占顶部首屏**，避免与备考主线路径抢注意力。该位为"长期合作"位，与域名/托管这类基础服务定位匹配。
+- **推广链接**：`https://my.dnshe.com/go.php?code=YCdmM9eDE9`（带 `code` 参数，是本站主的分成推广链接，换成自己的 code 即可换绑）。
+- **卡片配置**：`icon 🌐 / tag 推荐 / theme amber / cta 立即注册`。文案按《广告法》口径写，避开"第一""免费到底""保过"等绝对化用语，只陈述「免服务器费、无限域名解析」这类客观特性。
+- **外链行为**：`adslot.js` 对 `http(s)` 开头的 href 自动加 `target="_blank" rel="noopener"`，走 `window.open(url,'_blank','noopener')`，无需额外配置。
+- **注意**：改 `ads.js` 后必须递增 `sw.js` 的 `CACHE`（本次已升到 `ielts-site-v9`），否则老访客的 PWA 缓存里还是旧广告。

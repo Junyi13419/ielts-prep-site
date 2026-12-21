@@ -112,6 +112,15 @@ const ADS_BOTTOM = [
     theme: 'purple',
   },
   {
+    icon: '🌐',
+    title: 'DNSHE · 域名注册 + DNS 托管',
+    desc: '免服务器费、无限域名解析，个人建站与开源项目适用',
+    tag: '推荐',
+    cta: '立即注册',
+    href: 'https://my.dnshe.com/go.php?code=YCdmM9eDE9',
+    theme: 'amber',
+  },
+  {
     // —— 招商占位：底部横幅位长期对外招租 ——
     icon: '💼',
     title: '底部横幅位 · 长期合作',
