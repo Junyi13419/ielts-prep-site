@@ -156,7 +156,7 @@
 - **招商落地页**：`/workspace/ad/index.html`（自包含样式，引用 `../wechat-qr.png`）。含：位置一览（含页面位置示意图）、素材要求、报价参考表、4 步投放流程、微信二维码、6 条 FAQ。价格与周期在页面里写死，改价直接改该 HTML。
 - **入口**：页脚「广告位招租」行 + 导航「更多 ▾」下拉「广告招租」，两处都指向 `ad/index.html`。
 - **诚实性要求**：竖版推荐位目前站内未占用，页面已标注「可按需新增」；流量数据一栏写明「纯静态站统计默认本地记录，接入远程统计后台后可提供报表」，不要对外宣称虚假数据。
-- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v9`）。
+- 改动广告相关文件后，务必递增 `sw.js` 的 `CACHE` 版本号（当前 `ielts-site-v11`）。
 
 ## 词光 Word Atlas（2026-12-04 内置）
 
@@ -164,7 +164,7 @@
 - **体积优化关键**：原仓库约 650MB（7298 插画 + 22905 音频无法搬运）。本站只托管应用代码 + 词库 JSON（index.json + 73 个 entries 分片，7MB）+ sfx 音效（24 个）+ brand 图片，共约 15MB；**插画与单词音频走官方 CDN `https://0xlei.tech/words/atlas/`**（用 `<img>/<audio>` 标签加载，不受 CORS 限制；官方 CDN 无 CORS 头，故词库 JSON 和 sfx 的 `fetch()` 必须本地托管）。
 - **源码与改造**：临时源码在 `/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d76-f409b0208000/wa-src/`（稀疏克隆 + 从官方 CDN 拉取媒体清单外的 JSON/sfx/brand）。改造点：`src/atlas/data.ts` 的 img/audio 改用 `mediaUrl()` 指向 CDN；`config.ts`/`App.tsx`/`About.tsx`/`index.html` 去除 GitHub/开源字样，保留 CC BY 4.0 署名"Word Atlas contributors（词光）"；加 `.topbar-back` 返回主站入口。重新构建命令：`ATLAS_BASE=/words/ npm run build`，产物 `dist/` 拷到 `/workspace/words/`。
 - 主站 `sw.js` 已排除 `/words/` 路径，词光应用自带缓存策略，主站不介入。
-- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v9`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
+- **PWA 缓存教训（2026-12-04）**：`sw.js` 曾用"缓存优先"（`return cached || network`），导致发布后用户一直看到旧页面、以为没更新。已改为**网络优先**（先 fetch，失败才回退缓存）。**每次改动发布后，必须递增 `sw.js` 的 `CACHE` 版本号**（当前 `ielts-site-v11`），否则浏览器不会清旧缓存。用户若仍看到旧版，需强刷（Ctrl/Cmd+Shift+R）或在 DevTools → Application → Clear storage 清一次。
 - 授权合规：代码 MIT，词库文本/插画/录音 CC BY 4.0（须署名，已在关于页保留），不可声称官方词表或承诺提分。
 
 ## 验收基线（2026-12-21 全站复检）
@@ -183,4 +183,6 @@
 - **推广链接**：`https://my.dnshe.com/go.php?code=YCdmM9eDE9`（带 `code` 参数，是本站主的分成推广链接，换成自己的 code 即可换绑）。
 - **卡片配置**：`icon 🌐 / tag 推荐 / theme amber / cta 立即注册`。文案按《广告法》口径写，避开"第一""免费到底""保过"等绝对化用语，只陈述「免服务器费、无限域名解析」这类客观特性。
 - **外链行为**：`adslot.js` 对 `http(s)` 开头的 href 自动加 `target="_blank" rel="noopener"`，走 `window.open(url,'_blank','noopener')`，无需额外配置。
-- **注意**：改 `ads.js` 后必须递增 `sw.js` 的 `CACHE`（本次已升到 `ielts-site-v9`），否则老访客的 PWA 缓存里还是旧广告。
+- **注意**：改 `ads.js` 后必须递增 `sw.js` 的 `CACHE`（本次已升到 `ielts-site-v11`），否则老访客的 PWA 缓存里还是旧广告。
+- **可见性修正（2026-12-21）**：底部位在首页 **7170px** 处（需滚 7 屏），且原顺序让 DNSHE 排在第 3 位——5 秒轮播 20 秒一轮，滚到底时大概率已错过。已把 DNSHE 调整为 `ADS_BOTTOM` **第 1 条**，保证滚到底必见。`sw.js` CACHE 随之升到 `ielts-site-v11`。
+- **底部位改为手动切换（2026-12-21）**：`adslot.js` 新增 `data-ad-autoplay="off"` 支持——关闭自动播放，条目停在当前条，用户点箭头/指示点才切换。底部横幅位已加此属性（`index.html`）。原因：该位在 7170px 处、用户多为滚到底才看，5 秒自动轮播会导致「一滚到底就错过」。**顶部位与资源库位保持自动轮播不变。**

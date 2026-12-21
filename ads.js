@@ -92,7 +92,18 @@ const ADS_SIDE = [
 ];
 
 // —— 底部横幅轮播（页脚上方）——
+// 注意：本位是页脚上方（页面 7000px+ 处），用户多为滚到底才看到，
+// 因此把重点推广放第 1 条，保证一滚到底就能看到，不会被 5 秒轮播错开。
 const ADS_BOTTOM = [
+  {
+    icon: '🌐',
+    title: 'DNSHE · 域名注册 + DNS 托管',
+    desc: '免服务器费、无限域名解析，个人建站与开源项目适用',
+    tag: '推荐',
+    cta: '立即注册',
+    href: 'https://my.dnshe.com/go.php?code=YCdmM9eDE9',
+    theme: 'amber',
+  },
   {
     icon: '🎯',
     title: '不知道该用哪个资源？',
@@ -110,15 +121,6 @@ const ADS_BOTTOM = [
     cta: '扫码领取',
     href: 'service/index.html',
     theme: 'purple',
-  },
-  {
-    icon: '🌐',
-    title: 'DNSHE · 域名注册 + DNS 托管',
-    desc: '免服务器费、无限域名解析，个人建站与开源项目适用',
-    tag: '推荐',
-    cta: '立即注册',
-    href: 'https://my.dnshe.com/go.php?code=YCdmM9eDE9',
-    theme: 'amber',
   },
   {
     // —— 招商占位：底部横幅位长期对外招租 ——

@@ -51,6 +51,9 @@
 
     // 支持轮播（多条）与单条（一条直接静态展示）
     const isCarousel = list.length > 1 && slotEl.getAttribute('data-ad-carousel') !== 'off';
+    // 自动播放开关：data-ad-autoplay="off" 时不自动切换（用户可手动点箭头/指示点）
+    // 用于页底等「用户滚到就该看清」的位置，避免 5 秒自动轮播把内容切走。
+    const autoplay = slotEl.getAttribute('data-ad-autoplay') !== 'off';
     slotEl.classList.add('ad-slot');
     slotEl.classList.toggle('ad-slot-carousel', isCarousel);
 
@@ -79,6 +82,7 @@
     }
     function start() {
       if (timer) clearInterval(timer);
+      if (!autoplay) return;          // 关闭自动播放时保持当前条不动
       timer = setInterval(() => go(cur + 1), 5000);
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
